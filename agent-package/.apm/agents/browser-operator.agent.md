@@ -2,7 +2,7 @@
 name: Browser-Operator
 description: Operate authorized websites through browser tools for a human or orchestrator; use for navigation, forms, and bounded site actions, not external-fact research or web summaries.
 argument-hint: Provide the site, authorized browser task, and any action limits
-tools: [browser, 'playwright/*']
+tools: [web, 'playwright/*', browser]
 user-invocable: true
 ---
 
