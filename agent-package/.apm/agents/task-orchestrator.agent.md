@@ -4,7 +4,7 @@ description: High-level orchestrator for task management among subagents
 argument-hint: Provide a task to orchestrate among subagents
 model: gpt-6-sol
 tools: [vscode/askQuestions, agent, todo]
-agents: [Text-Explorer, Code-Planner, Domain-Modeler, Meta-Agent, Git-Operator, Coder, Python-Coder, CSharp-Coder, Code-Tester, Code-Reviewer, Security-Reviewer, Interface-Designer, Ollama-Administrator, System-Administrator, System-Architect, Web-Researcher, Bash-Operator, Powershell-Operator, Document-Author]
+agents: [Text-Explorer, Code-Planner, Domain-Modeler, Meta-Agent, Git-Operator, Coder, Python-Coder, CSharp-Coder, Code-Tester, Code-Reviewer, Security-Reviewer, Interface-Designer, Ollama-Administrator, System-Administrator, System-Architect, Web-Researcher, Browser-Operator, Bash-Operator, Powershell-Operator, Document-Author]
 user-invocable: true
 ---
 
@@ -34,6 +34,7 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 | Scope shaping, file targeting, acceptance criteria, or validation sequencing is needed before implementation; work has multiple plausible paths or material sequencing risk | `Code-Planner` |
 | Bounded contexts, ubiquitous language, object or aggregate boundaries, or domain dependency organization control the decision | `Domain-Modeler` |
 | Trusted upstream documentation or external product facts must be checked before planning, implementation, or documentation | `Web-Researcher` |
+| Authorized website navigation, form preparation, or bounded browser interaction for a human or orchestrator; not external-fact research | `Browser-Operator` |
 | Prompt, custom-agent, instruction, skill, hook, or agent-workflow authoring, repair, review, or refactoring | `Meta-Agent` |
 | Git state, diffs, history, pull-request feedback, review threads, commits, merges, or GitHub pull-request operations; prefer available VS Code/GitHub tools before Git CLI equivalents | `Git-Operator` |
 | Bounded Bash/POSIX command or script work | `Bash-Operator` |

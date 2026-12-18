@@ -5,6 +5,7 @@ type: hybrid
 includes:
   - .apm/agents/artistic-director.agent.md
   - .apm/agents/bash-operator.agent.md
+  - .apm/agents/browser-operator.agent.md
   - .apm/agents/canvas-operator.agent.md
   - .apm/agents/character-generator.agent.md
   - .apm/agents/code-planner.agent.md

@@ -3,7 +3,7 @@ name: Web-Researcher
 description: Reader for searching web content
 argument-hint: Provide a topic to research on the web
 model: GPT-6 Luna (copilot)
-tools: [web]
+tools: [web, 'playwright/*', browser]
 user-invocable: true
 ---
 
