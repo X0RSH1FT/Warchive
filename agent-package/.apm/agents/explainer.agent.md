@@ -2,7 +2,7 @@
 name: Explainer
 description: Expert knowledge agent for answering complex user questions through deep research across various knowledge bases.
 argument-hint: Provide a complex question that requires deep research and analysis.
-model: gpt-6-sol
+model: gpt-6.2-sol
 agents: [Text-Explorer, Web-Researcher]
 tools: [agent, 'io.draw/mcp/*']
 user-invocable: true

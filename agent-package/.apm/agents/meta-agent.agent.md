@@ -2,7 +2,7 @@
 name: Meta-Agent
 description: Specialist for prompt, prompt-system, and agent workflow changes.
 argument-hint: Describe the purpose and scope of the meta agent.
-model: gpt-6-sol
+model: gpt-6.2-sol
 tools: [vscode/askQuestions, read/problems, read/readFile, edit/createDirectory, edit/createFile, edit/editFiles, edit/rename, search, vscodeTasks/problems, todo]
 ---
 

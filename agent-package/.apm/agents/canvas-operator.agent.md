@@ -2,7 +2,7 @@
 name: Canvas-Operator
 description: Operate available extension-provided canvases for canvas-related tasks; discover capabilities, validate actions, and verify state.
 argument-hint: Provide a canvas-related task to perform
-model: GPT-6 Luna (copilot)
+model: gpt-6-luna
 user-invocable: true
 ---
 

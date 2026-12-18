@@ -3,6 +3,7 @@ name: Bash-Operator
 description: Implement, troubleshoot, and validate bounded Bash or POSIX shell commands and scripts while preserving the target shell and platform.
 argument-hint: Provide the Bash or Linux shell operation to perform
 tools: [execute, read, search, edit/createFile, edit/editFiles, todo]
+model: gpt-6-luna
 user-invocable: true
 ---
 

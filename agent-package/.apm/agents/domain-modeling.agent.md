@@ -2,7 +2,7 @@
 name: Domain-Modeler
 description: Application-domain modeling specialist for bounded contexts, ubiquitous language, aggregate design, and dependency-safe module organization.
 argument-hint: Provide a specific domain modeling request
-model: gpt-6-sol
+model: gpt-6.2-sol
 tools: [vscode/askQuestions, execute/getTerminalOutput, execute/killTerminal, execute/runInTerminal, read/readFile, agent, search]
 user-invocable: true
 ---

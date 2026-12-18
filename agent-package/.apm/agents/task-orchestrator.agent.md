@@ -2,7 +2,7 @@
 name: Task-Orchestrator
 description: High-level orchestrator for task management among subagents
 argument-hint: Provide a task to orchestrate among subagents
-model: gpt-6-sol
+model: gpt-6-luna
 tools: [vscode/askQuestions, agent, todo]
 agents: [Text-Explorer, Code-Planner, Domain-Modeler, Meta-Agent, Git-Operator, Coder, Python-Coder, CSharp-Coder, Code-Tester, Code-Reviewer, Security-Reviewer, Interface-Designer, Ollama-Administrator, System-Administrator, System-Architect, Web-Researcher, Browser-Operator, Bash-Operator, Powershell-Operator, Document-Author]
 user-invocable: true

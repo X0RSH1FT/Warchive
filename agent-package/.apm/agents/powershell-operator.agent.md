@@ -3,6 +3,7 @@ name: Powershell-Operator
 description: Implement, troubleshoot, and validate bounded PowerShell commands and scripts while preserving runtime compatibility and object-pipeline behavior.
 argument-hint: Provide the PowerShell or Windows shell operation to perform
 tools: [execute, read, search, edit/createFile, edit/editFiles, todo]
+model: gpt-6-luna
 user-invocable: true
 ---
 
