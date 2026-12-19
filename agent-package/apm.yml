@@ -59,6 +59,7 @@ includes:
   - .apm/skills/dispatch-environment-work/SKILL.md
   - .apm/skills/format-modules/SKILL.md
   - .apm/skills/pr-change-walkthrough/SKILL.md
+  - .apm/skills/simplify-code/SKILL.md
   - .apm/skills/warchive-agent-knowledge/SKILL.md
   - .apm/skills/warchive-agent-knowledge/resources/codebase-security-and-malware-review.md
   - .apm/skills/warchive-agent-knowledge/resources/ollama-troubleshooting-windows.md
