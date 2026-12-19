@@ -17,6 +17,82 @@ function Invoke-WithTemporaryPackage {
     }
 }
 
+Describe 'install-user-skills.ps1' {
+    It 'previews installation without creating the destination' {
+        Invoke-WithTemporaryPackage {
+            param($package, $root)
+            $destination = Join-Path $root 'isolated\skills'
+            & (Join-Path $package 'install-user-skills.ps1') -Destination $destination -WhatIf
+            Test-Path -LiteralPath $destination | Should Be $false
+        }
+    }
+
+    It 'overwrites packaged files without removing unrelated skills or stale resources' {
+        Invoke-WithTemporaryPackage {
+            param($package, $root)
+            $destination = Join-Path $root 'isolated\skills'
+            $installer = Join-Path $package 'install-user-skills.ps1'
+            & $installer -Destination $destination
+
+            $relativeResource = 'warchive-agent-knowledge\resources\roleplay-character-packet-template.md'
+            $installedResource = Join-Path $destination $relativeResource
+            Set-Content -LiteralPath $installedResource -Value 'modified installed copy'
+            $staleResource = Join-Path (Split-Path -Parent $installedResource) 'retired.md'
+            Set-Content -LiteralPath $staleResource -Value 'retired'
+            $unrelatedSkill = Join-Path $destination 'local-only'
+            New-Item -ItemType Directory -Path $unrelatedSkill | Out-Null
+            $unrelatedDefinition = Join-Path $unrelatedSkill 'SKILL.md'
+            Set-Content -LiteralPath $unrelatedDefinition -Value 'local'
+
+            & $installer -Destination $destination
+
+            $sourceResource = Join-Path (Join-Path $package '.apm\skills') $relativeResource
+            (Get-FileHash -LiteralPath $installedResource).Hash | Should Be (Get-FileHash -LiteralPath $sourceResource).Hash
+            Get-Content -LiteralPath $staleResource | Should Be 'retired'
+            Get-Content -LiteralPath $unrelatedDefinition | Should Be 'local'
+        }
+    }
+
+    It 'rejects a malformed source skill before creating the destination' {
+        Invoke-WithTemporaryPackage {
+            param($package, $root)
+            $destination = Join-Path $root 'isolated\skills'
+            New-Item -ItemType Directory -Path (Join-Path $package '.apm\skills\zzz-invalid') | Out-Null
+            $message = ''
+            try {
+                & (Join-Path $package 'install-user-skills.ps1') -Destination $destination
+            }
+            catch {
+                $message = $_.Exception.Message
+            }
+
+            $message | Should Match '^Skill definition not found:'
+            Test-Path -LiteralPath $destination | Should Be $false
+        }
+    }
+
+    It 'rejects a file at a skill destination before installing other skills' {
+        Invoke-WithTemporaryPackage {
+            param($package, $root)
+            $destination = Join-Path $root 'isolated\skills'
+            New-Item -ItemType Directory -Path $destination -Force | Out-Null
+            $collision = Join-Path $destination 'warchive-agent-knowledge'
+            Set-Content -LiteralPath $collision -Value 'local file'
+            $message = ''
+            try {
+                & (Join-Path $package 'install-user-skills.ps1') -Destination $destination
+            }
+            catch {
+                $message = $_.Exception.Message
+            }
+
+            $message | Should Match '^Skill destination exists and is not a directory:'
+            (Get-ChildItem -LiteralPath $destination -Force | Measure-Object).Count | Should Be 1
+            Get-Content -LiteralPath $collision | Should Be 'local file'
+        }
+    }
+}
+
 function Test-PackageCheckerFailure {
     param([scriptblock]$Action)
 
