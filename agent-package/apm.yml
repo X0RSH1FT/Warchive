@@ -62,6 +62,7 @@ includes:
   - .apm/skills/dispatch-environment-work/SKILL.md
   - .apm/skills/format-modules/SKILL.md
   - .apm/skills/ingest-issue/SKILL.md
+  - .apm/skills/planning-swarm/SKILL.md
   - .apm/skills/simplify-code/SKILL.md
   - .apm/skills/warchive-agent-knowledge/SKILL.md
   - .apm/skills/warchive-agent-knowledge/resources/codebase-security-and-malware-review.md
