@@ -16,8 +16,8 @@ Use these rules when editing Copilot hook files under `.github/hooks/`.
 
 ## Workflow Fit
 
-- Keep the shared workflow small: the default shared path is `Task-Orchestrator`, the appropriate coder, and `Code-Reviewer`.
-- Treat `Document-Author`, `Code-Tester`, and `Web-Researcher` as optional specialists for documentation-heavy, test-heavy, or external-doc-heavy work, not as mandatory stages on every task.
+- After an orchestrated code change, including scripts or executable configuration, `Task-Orchestrator` routes to `Code-Tester`, then to `Code-Reviewer` for non-trivial changes unless the user opts out of review.
+- Prose-only and design-only work do not trigger the code gate. Add `Document-Author` or `Web-Researcher` only when the task needs that expertise.
 - Use hooks to reinforce that workflow with automation, not to replace routing or agent responsibilities.
 
 ## Validation

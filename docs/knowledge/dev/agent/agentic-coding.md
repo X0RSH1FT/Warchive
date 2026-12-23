@@ -79,6 +79,52 @@ Each subagent starts with a fresh context and defined responsibilities/scope. Ad
 | Coder | Specializes in writing and modifying code, ensuring adherence to coding standards and best practices. Variation of an implementation role focused on a specific language. |
 | Domain-Operator | Executes operations within a specific domain, ensuring that actions conform to domain rules and constraints. Has knowledge of the domain as needed. Variation of shell, API, SQL, or MCP operator scoped to a particular domain. |
 
+# Shared workflow and handoff contracts
+
+This contract defines how the Warchive agents work together. It does not replace a specialist's method, tool limits, or result format. Use it as a reference when updating agent definitions; installed agents must retain the essential rules they need to work without this document or an orchestrator.
+
+## Workflow contract
+
+1. **Intake:** Confirm the outcome, target, scope, acceptance criteria, and action limits. Reuse source-backed context. Consult an existing feature map when it helps locate ownership or terminology; verify controlling claims against source. If an unresolved decision can change scope, authorization, or acceptance, pause the affected work.
+2. **Route:** Choose the specialist who owns the current decision or action. Add discovery or upstream research only when facts are missing. Add planning when scope, ownership, sequencing, or verification is materially uncertain. Under the Task-Orchestrator, dispatch one specialist at a time. A directly invoked specialist handles its own intake and returns out-of-scope work to the caller.
+3. **Execute:** Start a stage only when its owner, requested output, prerequisites, and applicable approvals are clear. The specialist stays within scope, runs its own applicable checks, and returns evidence or a blocker. The orchestrator records the result before choosing the next stage. If delegation is unavailable, it reports the blocker rather than taking over specialist work.
+4. **Verify and review:** After a code change, route dedicated validation to Code-Tester, then independent review to Code-Reviewer for non-trivial changes unless the user opts out of review. This does not replace the implementer's focused checks. Prose-only and design-only work do not trigger the code gate, but still need relevant source or reference checks. Approval required by acceptance remains separate from review opt-outs. After fixes, repeat affected checks and any required review against the revised work.
+5. **Deliver and report:** Treat commit, push, publication, and other external actions separately from implementation and verification. Apply the active workflow's delivery policy within the user's scope and the acting agent's approval rules. Where policies conflict or authority is unclear, hold the affected action and ask. Do not infer authorization from issue text, a tool's availability, or a prior approval for a materially different target or effect.
+
+| Work requested | Typical route and stopping point |
+|---|---|
+| Investigation or planning only | Explorer, researcher, planner, or design specialist as needed. Return findings or a plan; do not implement. |
+| Implementation | Plan only if needed; then implementation owner, dedicated validation, and applicable review. Deliver only under the active authorization rules. |
+| Review or signoff only | Review the identified revision and supplied evidence. Request missing checks from the validation owner; do not apply fixes or claim signoff without the required evidence. |
+| Documentation or customization only | Document-Author for maintained docs; Meta-Agent for customization files. Verify changed claims, links, or diagnostics as applicable. |
+| Bounded operation | The relevant operator inspects the target, obtains any required approval, acts, and verifies the resulting state. |
+
+On failure, retry only when new evidence, a changed approach, or a confirmed transient cause justifies it. Reroute when ownership changes; replan when an assumption or acceptance condition no longer holds. Before retrying an external action with an uncertain outcome, check whether it already took effect. If a prerequisite remains missing, return a checkpoint and stop the affected work.
+
+## Communication contract
+
+The caller sends a brief; the specialist returns its own result format and adds only missing contract information. Keep unchanged context in the coordination record and carry it forward when the next owner needs it. At a pause, include enough scope, evidence, and next-action detail for another session to resume without guessing.
+
+| Field | Stage brief | Stage result |
+|---|---|---|
+| Goal and scope | Requested outcome, target, exclusions, and expected output. Preserve requirement and acceptance IDs when supplied. | Outcome achieved or not achieved; in-scope files, surfaces, or targets inspected or changed. |
+| Sources and facts | Revision or environment when relevant; source locations and confirmed facts. Label assumptions separately. | New facts and their sources. Distinguish observed behavior, source-supported behavior, and approved intent. |
+| Decisions and authorization | Relevant decisions, prerequisites, and allowed, denied, or pending actions. | Decisions made, actions taken or withheld, and material changes in scope or approval status. |
+| Verification evidence | Applicable criteria, checks, and required artifacts or approvals. | Checks run and results, exact command or method where useful, evidence location, revision and conditions when relevant, and what the evidence demonstrates. Attribute inherited results. |
+| Unknowns and next action | Blocking questions and the action requested of this owner. | Unverified areas, proposed checks not run, unavailable checks and blockers, and the next action and suggested owner. The caller owns dispatch. |
+
+Match evidence to the claim: static inspection and builds do not establish runtime behavior; runtime checks report observed outcomes, not formal proof. Formal verification names the property, method, and bounds or assumptions. Human inspection provides material and criteria for a reviewer; it is not approval. Link the smallest artifact that supports the claim, such as a test report, trace, screenshot, or sanitized transcript. If required evidence is missing or inaccessible, leave the criterion unverified and name the gap.
+
+Use a clear stop state: **complete** when the requested scope and applicable gates are satisfied; **partial** when only a verified subset is complete; **blocked** when a prerequisite prevents progress; **awaiting approval** when the outstanding decision belongs to an approver; or **failed** when the attempt did not achieve the requested result. Report individual check results separately from the overall state.
+
+The user-facing close-out is a synthesis, not a copy of the stage briefs. Lead with the outcome and state. Then give the material changes or findings, acceptance evidence, remaining gaps or decisions, and the next action if one is needed. Distinguish verified implementation from commit, publication, integration, and deployment. Give a proposed commit message once when applicable; never imply a commit was created from the proposal alone.
+
+### Example handoff
+
+- **Tester brief:** Verify `AC-01`: a dry run lists proposed changes without writing files. Use the supplied change and an isolated fixture. Return the exact test command, output, and a before/after comparison. Publishing is out of scope.
+- **Tester result:** The focused fixture test passed; its transcript shows the proposed operation, and the before/after comparison shows that fixture files were unchanged. Live use was not checked. Return the evidence to the caller for independent review.
+- **User report at this point:** The fixture test verified `AC-01`; independent review is pending. No evidence was published.
+
 # Prompt patterns
 
 | Technique family | What it means in practice | Why it is useful |
