@@ -61,12 +61,18 @@ includes:
   - .apm/skills/author-issue/examples/issue.md
   - .apm/skills/browser-workflow/SKILL.md
   - .apm/skills/change-summary/SKILL.md
+  - .apm/skills/conservative-token-usage/SKILL.md
   - .apm/skills/consult-agent/SKILL.md
   - .apm/skills/consult-agent/examples/architecture-decision.md
   - .apm/skills/consult-agent/examples/autonomous-escalation.md
   - .apm/skills/consult-agent/examples/technical-blocker.md
   - .apm/skills/cross-service-data-operations/SKILL.md
   - .apm/skills/dispatch-environment-work/SKILL.md
+  - .apm/skills/doc-update/SKILL.md
+  - .apm/skills/doc-update/examples/README.md
+  - .apm/skills/doc-update/examples/migration.md
+  - .apm/skills/doc-update/examples/options.md
+  - .apm/skills/doc-update/examples/preview.md
   - .apm/skills/format-modules/SKILL.md
   - .apm/skills/ingest-issue/SKILL.md
   - .apm/skills/ingest-issue/examples/handoff.md

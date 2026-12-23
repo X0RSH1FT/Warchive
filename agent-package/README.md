@@ -25,6 +25,10 @@ The manifest's `type: hybrid` is valid for mixed instruction/skill packages, but
 
 See the [user guide](.apm/skills/ralph-loop/user-guide.md) for read-only issue selection, single-issue delivery, parent completion, reusable loops and scheduled worktree runs. The guide is installed with `ralph-loop`; scheduling requires an external runner.
 
+## Documentation and token use
+
+Use [doc-update](.apm/skills/doc-update/SKILL.md) to maintain documentation. Start with `/doc-update review` for read-only findings or `/doc-update conform` to plan and apply a modular layout. Add [conservative-token-usage](.apm/skills/conservative-token-usage/SKILL.md) to a task prompt to reduce repeated reads, handoffs and output without skipping required checks.
+
 ## Maintain and verify
 
 Run the **Check APM package** VS Code task, or from the repository root in PowerShell run the read-only package check after changes and before packing:
