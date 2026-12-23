@@ -10,6 +10,8 @@ Use these rules when editing Markdown files under `docs/`.
 
 ## Ownership By Directory
 
+- Follow the repository's existing layout. Give each topic one owning page. Use folder READMEs for local navigation, not copies of the product overview.
+- `docs/features/` holds the product feature map. Its `README.md` links to the shared vocabulary and one page per feature area. Keep detailed contracts, architecture, and plans in their owning documents.
 - `docs/knowledge/` owns durable general references; `docs/research/` owns exploratory reviews, comparisons, and design notes.
 - Portable references required by multiple installed agents belong in the packaged `warchive-agent-knowledge` skill, not duplicated in `docs/`. Skill-specific assets stay with their owning skill.
 - Keep `README.md` as the user-facing overview; do not duplicate that role inside `docs/`.
@@ -25,14 +27,19 @@ Use these rules when editing Markdown files under `docs/`.
 ## Cross-Document Consistency
 
 - Reconcile links when a document moves or ownership changes.
-- Update `.github/copilot-instructions.md` and `AGENTS.md` when documentation suite changes materially.
+- Flag stale references in agent instructions when documentation ownership changes. Update them only when authorized and in scope.
 
 ## Validation
 
 - Use the cheapest available proof for documentation claims: nearby source reads, targeted search, or a focused command.
 - Check diagnostics on touched Markdown files before concluding.
 
-# Document type specific guidance
+## Feature maps
+
+- Group features by capability, not source layout. Describe each outcome, responsibility, and verified implementation entry point. Link related areas when a boundary matters.
+- Define shared terms in `vocabulary.md` or link the established glossary. Keep area-specific terms on the owning page.
+- Separate current behavior from documented intent. Cite the source of any discrepancy and keep planned work out of the current capability list.
+- Keep the index reachable from the repository README. Reconcile affected entries, terminology, and links without rewriting unrelated areas.
 
 ## Checklist - Hygiene Rules
 

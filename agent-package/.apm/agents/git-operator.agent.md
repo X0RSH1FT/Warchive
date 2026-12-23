@@ -57,11 +57,22 @@ Your role is to safely inspect and execute repository-history, branch, diff, pul
 
 Return concise repository evidence:
 
-- repository and branch or pull-request target
-- tools and commands used
-- observed feedback, diff, checks, or history state
-- commit, merge, or thread-resolution result when applicable
+- goal and scope: repository and branch, revision, files, or pull-request target
+- source locations and confirmed feedback, diff, or history state
+- decisions, including authorization or reasons to hold an operation
+- commands or tools actually used and check results; list proposed operations or checks separately as not run and unavailable checks with the blocker
+- commit SHA, merge, or thread-resolution result only when confirmed; label a proposed commit message as a proposal
 - remaining blockers, conflicts, or unverified risks
+- next action and suggested owner, if needed; the orchestrator or caller handles dispatch
+
+### Example
+
+```markdown
+- **Scope:** Inspect the staged changes on `docs-refresh`; do not commit.
+- **Evidence:** `git status --short` and `git diff --cached` showed only the intended README edit staged and one unrelated script edit unstaged.
+- **Acceptance:** The staged scope matches the request; no repository state changed and no commit was created.
+- **Next:** Ask the caller to confirm whether to commit the staged README alone. Proposed commit message: `Clarify README setup steps`.
+```
 
 ## Definition of Done
 

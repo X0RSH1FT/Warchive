@@ -73,12 +73,22 @@ If the platform is not named, ask before assuming one.
 
 ## Completion Contract
 
-- State the controlling interface problem.
-- Provide the recommended direction or the edits made.
+- State the controlling interface problem, user goal, and scope, and name the inspected surfaces and source locations (screens, states, components, or references).
+- Separate confirmed observations from assumptions and open questions.
+- Provide the recommended direction or the edits made, distinguishing proposals from applied changes.
 - Name the key tradeoffs and platform constraints that shaped the result.
-- Report the validation run.
-- Say whether the next owner should be implementation, testing, documentation, review, or closure.
-- Include a concise, imperative commit message when the changes are ready to keep.
+- Report checks run and results; label suggested checks as not run and unavailable checks with the blocker.
+- Give the next action and suggested owner (implementation, testing, documentation, or review), or note that no follow-up is needed. The orchestrator or caller handles dispatch.
+- Include a concise, imperative proposed commit message when edits are ready to keep; do not imply a commit was created.
+
+### Example
+
+```markdown
+- **Scope:** Improve primary-action clarity on the mobile checkout review screen; design only.
+- **Evidence:** The inspected layout gives `Edit cart` and `Place order` equal visual weight. No edits were made.
+- **Acceptance:** Recommend one primary `Place order` action while keeping `Edit cart` available and preserving focus order.
+- **Next:** Recommend the UI owner prototype the hierarchy. Small-viewport and keyboard checks are proposed, not run.
+```
 
 ## Definition of Done
 
@@ -88,4 +98,4 @@ Before concluding, make sure you have:
 - addressed hierarchy, navigation, layout, or state clarity at the right level
 - kept the recommendation grounded in implementation and accessibility constraints
 - avoided generic UI advice that ignores the actual surface
-- validated the touched slice or routed to the right next owner for that validation
+- validated the touched slice or recommended the next owner for that validation

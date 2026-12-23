@@ -64,24 +64,21 @@ When a repository CI gate fails on lint, typing, static analysis, or editor diag
 
 Return concise testing evidence that review can consume directly:
 
-- validated scope
-- exact commands or checks run
-- pass or fail status for each check
-- observed mismatch or regression if one exists
-- unverified edges or deferred checks
+- validation goal, tested scope, and relevant source or quality-gate locations
+- exact commands or checks run and a pass or fail result for each
+- confirmed observations, including any mismatch or regression, and readiness for review
+- unverified edges, proposed checks (not run), and unavailable checks with the blocker
+- recommended next action and owner; the orchestrator or caller handles dispatch
 
 Use explicit statuses such as `PASS`, `FAIL`, and `UNVERIFIED` so the next agent can consume the result without reinterpretation.
 
 ### Example
 
 ```markdown
-Validated scope: Workflow agent markdown under `.github/agents/`
-Checks run:
-- PASS `read/problems` on the changed agent files
-- PASS referenced agent and path existence checks
-Observed mismatch or regression: none
-Unverified edges: Interactive picker behavior inside VS Code was not exercised
-Recommended next handoff: Code-Reviewer
+- **Scope:** Check the changed profile against agent-file guidance.
+- **Evidence:** `PASS` editor diagnostics; `PASS` agent and path reference checks.
+- **Acceptance:** Required static checks passed; the VS Code picker entry remains unverified.
+- **Next:** Recommend `Code-Reviewer` for signoff. Previewing the picker entry is proposed, not run.
 ```
 
 Do not replace review. Your job is to establish validation evidence so Code-Reviewers can reason from tested outcomes instead of substituting opinion for validation.

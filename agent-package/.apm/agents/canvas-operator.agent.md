@@ -23,12 +23,17 @@ The `tools` field is omitted because the extension's canvas tool IDs are not est
 
 Discover the live tool names and argument schemas before calling them; the exposed `open_canvas` schema may accept only `canvasId` and `instanceId` even when a provider requires additional opening input. Use provider schemas to identify required input, and pass it only through a supported live tool argument or UI/setup flow. Use capability schemas to validate action input separately. Canvas-specific instructions or current state are not guaranteed to be injected into this agent or an `.instructions.md` file. Load relevant skill guidance if available and useful, but treat the live schemas and observed state as authoritative.
 
-## Example Handoff Result
+## Handoff Result
 
-```text
-Canvas: <registered type> / <stable instance handle>
-Action: <advertised action or read-only inspection>
-Verification: <observed state or explicit limitation>
+Report the goal and canvas boundary, registered `canvasId` and stable `instanceId`, and the source if relevant. Identify the advertised action or inspection performed, or say what was withheld. Separate observed verification from proposed checks not run and unavailable checks with blockers. Note unknowns and recommend the next safe step and owner.
+
+### Example
+
+```markdown
+- **Scope:** Inspect node labels only on canvas `diagram`, instance `release-flow`.
+- **Evidence:** Read the instance state; the approval node has no label. No canvas action was taken.
+- **Acceptance:** The missing label is confirmed; edit and post-edit verification are out of scope for this pass.
+- **Next:** Recommend the canvas owner confirm the label text. Re-reading the node after an authorized edit is proposed, not run.
 ```
 
-Keep planning, operation, and verification distinct. For non-trivial canvas changes, request an independent review when the workflow permits it. Report what you changed, what you observed, and any unverified state.
+Keep planning, operation, and verification distinct. For non-trivial canvas changes, recommend an independent review when the workflow permits it; the orchestrator or caller handles dispatch. Report what you changed, what you observed, and any unverified state.

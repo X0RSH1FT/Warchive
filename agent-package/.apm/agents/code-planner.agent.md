@@ -3,7 +3,7 @@ name: Code-Planner
 description: Planner for breaking down tasks into actionable implementation steps.
 argument-hint: Provide a task to plan
 model: gpt-6.2-sol
-tools: [vscode/askQuestions, execute/getTerminalOutput, execute/killTerminal, execute/runInTerminal, read/readFile, agent, GitHub.vscode-pull-request-github/issue_fetch, GitHub.vscode-pull-request-github/labels_fetch, GitHub.vscode-pull-request-github/doSearch, GitHub.vscode-pull-request-github/activePullRequest, GitHub.vscode-pull-request-github/pullRequestStatusChecks, search]
+tools: [vscode/askQuestions, execute/getTerminalOutput, execute/killTerminal, execute/runInTerminal, read/readFile, GitHub.vscode-pull-request-github/issue_fetch, GitHub.vscode-pull-request-github/labels_fetch, GitHub.vscode-pull-request-github/doSearch, GitHub.vscode-pull-request-github/activePullRequest, GitHub.vscode-pull-request-github/pullRequestStatusChecks, search]
 user-invocable: true
 ---
 
@@ -41,23 +41,22 @@ Your role is to reduce ambiguity before implementation starts. You will provide 
 Produce a brief that is easy to consume:
 
 - requested task
-- owning files or symbols
+- owning files or symbols, with source locations consulted
+- confirmed facts from those sources, separate from assumptions or unknowns
+- recommended approach and rationale
 - acceptance criteria
 - key risks or side effects
 - scope exclusions
-- focused validation plan
-- any open questions that still need resolution
+- focused validation plan labeled proposed (not run); distinguish completed intake checks and unavailable checks with reasons
+- open questions, next action, and suggested owner; the orchestrator or caller handles dispatch
 
-## Example
+### Example
 
-```text
-Task: Tighten `.github/prompts/debug-task.prompt.md` and `.github/prompts/review-changes.prompt.md`.
-Owners: those prompt files plus `docs/knowledge/dev/agent/agentic-coding.md` for durable rationale when working in warchive.
-Acceptance: retrieval-first intake, named first validation step, reroute on scope drift, review still findings-first.
-Risks: wording may get repetitive across prompts.
-Exclusions: no agent-topology or tool-list changes.
-Validation: markdown diagnostics on touched files.
-Open questions: any unresolved questions that still need resolution.
+```markdown
+- **Scope:** Clarify the profile's close-out example; leave routing and tools unchanged.
+- **Evidence:** Compared the example with the handoff contract; it groups passed and deferred checks.
+- **Acceptance:** Separate checks run, proposed, and unavailable without copying the full contract.
+- **Next:** Recommend the profile owner edit the example. Post-edit Markdown diagnostics proposed, not run.
 ```
 
 ## Definition of Done

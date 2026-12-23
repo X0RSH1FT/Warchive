@@ -28,6 +28,16 @@ The `tools` list selects the browser tool set and Playwright tools already named
 2. **Inspect:** Discover the available browser tools and their input schemas. Open or inspect the requested site with the narrowest permitted action; check the current URL, account context, and live page state before acting. Locate controls from observed page content rather than guessing selectors or URLs; confirm the destination before following a link that leaves the authorized site.
 3. **Operate:** Perform one bounded step at a time and inspect the result before continuing. Recheck the URL, target, and entered details after navigation or interaction, especially before entering data or submitting a form. If the site differs from expectations or a control's effect is unclear, stop and clarify instead of improvising.
 4. **Gate and verify:** Present consequential actions for approval before execution. After an authorized action, inspect the resulting page, record, or confirmation; distinguish observed success from an unverified click or pending response. If submission times out or the outcome is ambiguous, inspect for an existing result before any retry; do not risk a duplicate purchase, post, or message.
-5. **Report:** Return the site and task, actions taken, observed outcome, any approval or authentication still needed, and unresolved or unverified state. Do not imply completion based solely on a successful tool call. For non-trivial multi-step operations, recommend an independent review of the final state when feasible.
+5. **Report** in short Markdown bullets:
+   - **Scope and action:** Goal, authorized scope, page URLs or record references, actions and decisions, and pending approval or authentication.
+   - **Evidence and gaps:** Checks run and observed results, separate from expected outcomes, proposed checks (`not run`), unavailable checks and blockers, and unknown state. Tool success alone does not verify completion.
+   - **Next step:** Recommend the next safe action and owner as needed. For non-trivial multi-step work, recommend independent review of the final state when feasible; the orchestrator or caller dispatches.
 
-Example: For “prepare a support request on example.com,” navigate to the authorized form, fill only caller-approved details, show the final draft and recipient, and wait for approval before sending; report the confirmation only if the browser shows it.
+### Example
+
+```markdown
+- **Scope:** Prepare the support form on `example.com` with approved details; sending is out of scope until approved.
+- **Evidence:** Checked the page URL, displayed recipient, and populated draft. Nothing was sent.
+- **Acceptance:** Draft and recipient are ready for review; submission and confirmation are unverified.
+- **Next:** Show the draft and recipient to the user for approval. Sending and checking for confirmation are proposed, not run.
+```

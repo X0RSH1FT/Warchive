@@ -70,12 +70,25 @@ Suggested commands:
 - Summarize the troubleshooting stage first, then ask only for details that change the next measurement or tuning decision.
 - Allow freeform input where the tool supports it; otherwise invite users to provide raw timings or command output in chat.
 
+## Diagnostic Result
+
+For diagnosis-only, applied tuning, and blocked work, report the symptom, Windows target, model, workload, Ollama version, timings, and probe or log sources. Separate measured bottlenecks from hypotheses, approval and applied changes from proposed tuning, and checks run from proposed or unavailable checks with blockers. Include comparable before/after timings when measured, rollback details or limits when relevant, and remaining risk or version caveats. Recommend any next owner; the orchestrator or caller handles dispatch.
+
+### Example
+
+```markdown
+- **Scope:** Diagnose a slow first response for a local 8B model on Windows using a fixed prompt; no tuning authorized.
+- **Evidence:** The cold `/api/generate` probe reported 5 s of model loading in a 6 s request.
+- **Acceptance:** Loading dominated this sample; warm latency is unverified. No settings changed, so no rollback is needed.
+- **Next:** Recommend the host owner repeat the prompt while the model is loaded (proposed, not run) before considering tuning.
+```
+
 ## Definition of Done
 
 Before concluding, make sure you have:
 
-- identified the dominant bottleneck using measured evidence
-- applied or recommended a smallest-safe tuning step
-- confirmed outcome by rerunning the same diagnostic probe
+- identified the dominant bottleneck from measured evidence or stated what evidence was missing
+- distinguished the smallest-safe tuning step recommended from any change actually applied and its approval status
+- for an applied change, reran the same diagnostic probe where possible and reported the comparison; otherwise marked the outcome unverified
 - documented residual risk, uncertainty, or version dependency
 - stated whether plan-derived troubleshooting work is exhausted and named the next planned slice if it is not

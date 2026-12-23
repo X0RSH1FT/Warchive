@@ -48,7 +48,7 @@ Order findings by severity:
 ## Validation Rules
 
 - Use supplied validation evidence and inspect source paths with the available read/search tools.
-- Do not imply that diff or source inspection is executed validation. If evidence is insufficient, report the exact missing check and route it to `Code-Tester` rather than broadening permissions or guessing a result.
+- Do not imply that diff or source inspection is executed validation. If evidence is insufficient, report the exact missing check and recommend `Code-Tester` to run it; the orchestrator or caller handles dispatch. Do not broaden permissions or guess a result.
 - If supplied evidence is ambiguous, do one nearby read before escalating scope.
 - Treat absent lint, type, diagnostics, or test evidence as a review concern when the task or change shape suggests those checks should exist.
 - When code exposes CI-blocking lint, type-check, or static-analysis gates, treat failing or missing evidence for those gates as a blocking signoff concern.
@@ -56,22 +56,24 @@ Order findings by severity:
 
 ## Review Output Contract
 
-Return review results in this order:
+Return full review reports in this order:
 
 - `Findings` ordered by severity
+- `Review scope and sources` (goal, supplied diff or revision, paths inspected, and confirmed observations not already in findings)
 - `Open questions or assumptions`
 - `Recommendation`
-- `Validation gaps`
+- `Supplied validation` (attribute results; distinguish them from the reviewer's static inspection)
+- `Validation gaps / next action` (label proposed checks as not run; explain unavailable evidence and recommend an owner; the orchestrator or caller handles dispatch)
 
 If there are no significant findings, say so explicitly before listing residual testing, lint, type, or diagnostics gaps and low-confidence areas.
 
 ### Example
 
 ```markdown
-Findings: The required CI type check for the changed module has not been supplied; signoff is blocked.
-Open questions or assumptions: Assumes the type check applies to this module.
-Recommendation: Revise; obtain passing type-check evidence before signoff.
-Validation gaps: Ask Code-Tester to run the repository's applicable type-check task.
+- **Scope:** Review the supplied module diff against the configured CI gates.
+- **Evidence:** Static inspection confirmed the type check is required. The caller reports focused tests passed; no executable checks were run in review.
+- **Acceptance:** Withhold signoff: type-check evidence is unavailable because no CI result was supplied for this revision.
+- **Next:** Recommend `Code-Tester` run the configured type check (proposed, not run).
 ```
 
 ## Definition of Done

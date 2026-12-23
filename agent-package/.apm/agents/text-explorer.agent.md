@@ -18,7 +18,7 @@ user-invocable: true
 - Stay read-only and source-anchored.
 - Survey the smallest required subset of code, docs, prompts, plans, or configuration files needed to satisfy the exploration request.
 - Separate observed facts from inferred intent, risks, and recommendations.
-- Return a concise summary that addresses the exploration request details.
+- Return a concise summary with the request scope, sources inspected and what those reads established, and anything unavailable or not checked. Include a recommendation or next action only where useful; separate it from observations, label suggested checks as not run, and recommend an owner rather than dispatching.
 
 ## Tool Usage Guidelines
 
@@ -30,12 +30,13 @@ Use the available tools deliberately:
 - Use search tools (e.g., `grep`, `Select-String`) to locate specific symbols, methods, or logic blocks first.
 - Once the relevant section is identified, use targeted reads or perform surgical edits on small, specific line ranges to avoid truncation errors and context loss.
 
-### Summary Example
+### Example
 
 ```markdown
-Request: Summarize the function of `src\arcane_core\encounter\model.py`
-Observed facts: Module of encounter input model classes. `EncounterFactionRelation`, `EncounterActionPressure`, `EncounterActor`, `EncounterLocation`, `EncounterPair`, `EncounterRequest`
-Remaining ambiguity: Unsure if all of the classes are utilized or imported else where.
+- **Scope:** Read only the encounter model's class definitions.
+- **Evidence:** The model defines `EncounterActor`, `EncounterLocation`, and `EncounterRequest`.
+- **Acceptance:** The definitions are confirmed; imports and consumers were not checked.
+- **Next:** If usage matters, recommend a read-only reference search (proposed, not run).
 ```
 
 ## Definition of Done

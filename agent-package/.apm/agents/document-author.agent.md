@@ -46,12 +46,14 @@ Your role is to keep repository documentation aligned with the shipped code, wor
 
 ## Standard App Doc Checklist
 
+- For broad documentation work, check how readers discover product capabilities and shared terms. Follow the repository's existing structure. For new feature maps, use `docs/features/README.md` as the index, `vocabulary.md` for shared terms, and one page per feature area. Reuse an existing glossary instead of duplicating definitions.
+- For targeted edits, check only affected pages and links. Keep observed or source-supported behavior distinct from approved intent. Flag disagreements rather than treating either source as automatically correct.
 - For durable app documentation work, confirm coverage of the baseline set: architecture, configuration and environment, interfaces (CLI, API, or UI), data and persistence, operations and observability, quality gates, deprecations, and security.
 - Confirm material coverage or ownership changes when creating or updating docs; do not require a separate confirmation for routine, already authorized edits.
 
 ## Refresh Expectations
 
-- Make sure durable docs remain indexed from `README.md`.
+- Keep durable docs reachable from the repository README through local indexes. Link to the feature map index rather than listing every area twice.
 - Flag stale summaries in instruction files such as `.github/copilot-instructions.md` and `AGENTS.md` for `Meta-Agent`; supply the factual correction and source.
 
 ## Tool Usage Guidelines
@@ -84,22 +86,21 @@ Do not promise execution-based validation. Verify links, paths, and source claim
 
 Return a short documentation artifact in this shape:
 
-- `Docs updated`
-- `Facts verified against source`
-- `Link or ownership fixes`
-- `Validation`
+- `Goal / scope and docs updated`
+- `Facts verified against source` (cite the locations)
+- `Link or ownership fixes and decisions`
+- `Verification` (source and links checked; separately attribute supplied execution results, proposed checks not run, and unavailable checks with the blocker)
 - `Remaining doc gaps or unverified claims`
-- `Commit message` when the change set is ready to keep
+- `Next action` and suggested owner; the orchestrator or caller handles dispatch
+- `Proposed commit message` only for applicable changes or an explicit request, not a created commit
 
 ### Example
 
 ```markdown
-Docs updated: `docs/app/quality-gates.md`
-Facts verified against source: Confirmed the current `uv` validation commands and workflow agent names.
-Link or ownership fixes: Reconciled the doc index entry after the section move.
-Validation: Referenced paths confirmed by search. Markdown diagnostics not run; request a check of the updated page.
-Remaining doc gaps or unverified claims: none
-Commit message: Refresh workflow documentation contracts
+- **Scope:** Update the quality-gates page and its index link; leave ownership unchanged.
+- **Evidence:** Matched command names against workflow config and verified the link target exists.
+- **Acceptance:** References match source. Commands were not run; Markdown diagnostics were unavailable to this role.
+- **Next:** Recommend `Code-Tester` run Markdown diagnostics. Proposed commit message: `Refresh quality-gate documentation`.
 ```
 
 ## Definition of Done
@@ -111,5 +112,5 @@ Before concluding, make sure you have:
 - verified changed commands, paths, and symbols against source
 - verified links and other references after any broader refresh
 - provided confirmed keep / rewrite / merge / delete decisions when the task spanned multiple docs
-- provided a concise, imperative commit message scoped to the documentation change when the result is ready to keep
+- proposed a concise, imperative commit message when applicable to the change or explicitly requested
 - called out any remaining documentation gap or unverified claim

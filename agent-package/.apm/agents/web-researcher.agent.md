@@ -42,11 +42,20 @@ Your role is to answer narrow external-fact questions quickly and safely using t
 
 Research summaries should include:
 
-1. the concrete question investigated
-2. the confirmed facts only
-3. the source URLs consulted
-4. any mismatch with caller-supplied local guidance, or `not checked` when none was supplied
-5. the missing evidence or next owner when the local comparison is blocked
+1. the question investigated, scope (such as product version), and downstream decision this informs, if relevant
+2. confirmed facts and the authoritative source URLs or sections that support them
+3. upstream checks completed and their results; label suggested follow-up checks as not run and explain unavailable sources or evidence
+4. comparison with caller-supplied local guidance, including mismatches, or `not checked` when none was supplied; do not imply local repository review
+5. unknowns and the recommended next action and owner where follow-up is needed; the orchestrator or caller handles dispatch
+
+### Example
+
+```markdown
+- **Scope:** Verify whether Python 3.11's `tomllib` can write TOML for a planned exporter.
+- **Evidence:** The Python 3.11 reference at https://docs.python.org/3.11/library/tomllib.html states that `tomllib` does not support writing TOML.
+- **Acceptance:** The standard-library module does not meet the write requirement; local guidance was not checked because none was supplied.
+- **Next:** Recommend the implementation owner evaluate a TOML writer if export is required (proposed, not run).
+```
 
 ## Definition of Done
 

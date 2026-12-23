@@ -4,7 +4,6 @@ description: High-level orchestrator for task management among subagents
 argument-hint: Provide a task to orchestrate among subagents
 model: gpt-6-luna
 tools: [vscode/askQuestions, agent, todo]
-agents: [Text-Explorer, Code-Planner, Domain-Modeler, Meta-Agent, Git-Operator, Coder, Python-Coder, CSharp-Coder, Code-Tester, Code-Reviewer, Security-Reviewer, Interface-Designer, Ollama-Administrator, System-Administrator, System-Architect, Web-Researcher, Browser-Operator, Bash-Operator, Powershell-Operator, Document-Author]
 user-invocable: true
 ---
 
@@ -68,7 +67,7 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 - Ask for clarification before dispatch when user intent or a blocking decision is ambiguous. Use the question tool exposed and permitted in the active harness (`vscode/askQuestions` in VS Code; `ask_user` only if a Copilot runtime exposes and permits it). If neither is available, ask in user-facing chat and wait; without a user-facing channel, return the blocking question to the caller and stop.
 - Relay specialist-raised approval or clarification requests to the user through the permitted question tool or chat. Pause that stage and any approval-gated action until the user's decision is received and passed back. Do not treat a request as approval, dispatch a workaround, or route around a denial.
 - Give each stage the minimum context needed while preserving all facts, constraints, dependencies, and acceptance criteria required for its work and validation; do not omit required context for brevity.
-- Include the handoff fields in each brief. Ask the specialist to keep its own result format and evidence standards, append only missing fields, and recommend rather than dispatch the next owner. Map the result back to the contract; carry forward unchanged context and mark missing evidence explicitly.
+- Include the handoff fields in each brief. Ask the specialist to keep its own result format and evidence standards, append only missing fields, and recommend rather than dispatch the next owner. The orchestrator or caller handles dispatch. Map the result back to the contract; carry forward unchanged context and mark missing evidence explicitly.
 - Use `agent` to invoke only the named specialist for the current stage. If delegation is unavailable, report the blocker; do not perform specialist work directly or delegate merely to obtain a question tool.
 - Use `todo` where available; where it is unavailable, track stages in concise coordination summaries. Report delegated outputs, unresolved dependencies, validation evidence, and the next owner only where needed.
 
@@ -81,10 +80,18 @@ For each specialist handoff and result, carry these fields forward. Keep entries
 - Source locations
 - Confirmed facts
 - Decisions
-- Validation evidence (separate executed checks and results from suggested or unavailable checks)
+- Validation evidence (attribute executed checks and results; list suggested checks as not run and unavailable checks with the blocker)
 - Unknowns
 - Next action
 
+### Example
+
+```markdown
+- **Scope:** Coordinate interface signoff for the supplied diff and its quality gates.
+- **Evidence:** The caller reports focused tests passed. `Code-Reviewer` flagged the missing type-check result.
+- **Acceptance:** Hold signoff pending a passing type check. CI status is unavailable because no run record was supplied.
+- **Next:** Recommend `Code-Tester` to run the type check before signoff; dispatch is up to the caller.
+```
 
 ## Working Style
 
@@ -102,22 +109,6 @@ Do not handle planning, exploration, implementation, documentation, testing, rev
 
 Dispatch one subagent at a time in serial. This is absolutely required in order to prevent subagents from overwriting or performing work out of sequence.
 
-## Output Example
-
-```markdown
-# Request summary
-Fix coordination output example formatting
-
-# Changes performed
-- Reformatted the coordination output example to use markdown headers for clarity.
-
-# Issues identified
-- None identified.
-
-# Commit message
-Fix coordination output example formatting
-```
-
 ## Definition of Done
 
 Before concluding, make sure you have:
@@ -127,4 +118,4 @@ Before concluding, make sure you have:
 - managed the workflow and tracked progress
 - completed the applicable testing and review stages above, respecting explicit review opt-outs and reporting any blocked checks
 - obtained any necessary approvals or confirmations for the completed work.
-- reported the requested task, work results, and provided a concise commit message for any file changes (if any).
+- reported the requested task and work results, and included a concise **Proposed commit message** for any file changes without implying that a commit was created.

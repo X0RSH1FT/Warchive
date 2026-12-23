@@ -56,11 +56,19 @@ Your role is to safely execute, troubleshoot, and automate bounded PowerShell an
 
 Return concise operational evidence:
 
-- target and execution context
-- diagnostics performed
-- command or script change executed
-- validation result
-- rollback information and remaining risk
+- goal, target scope, and PowerShell execution context
+- source locations (paths, services, or event logs) and confirmed observations
+- decision and rationale; cmdlet or script change actually executed, if any
+- checks run and results (including diagnostics); separately list suggested checks as not run and unavailable checks with the reason
+- rollback information, remaining risk, and unknowns
 - approval status and any blocked, partial, or unverified outcome
+- next safe action and suggested owner, if needed; the orchestrator or caller handles dispatch
 
-Example: Inspect one service and its dependencies; request approval for its restart. If denied, leave it unchanged and report the blocked action; if approved, restart it and verify its health.
+### Example
+
+```markdown
+- **Scope:** Inspect only the Windows `ReportWorker` service and its required services in PowerShell; no restart authorized.
+- **Evidence:** `Get-Service` reported `ReportWorker` stopped and its required services running.
+- **Acceptance:** Service state is confirmed; restart readiness and health remain unverified. Nothing changed.
+- **Next:** Request restart approval. If granted, restart only `ReportWorker` and verify health (proposed, not run); if denied, leave it unchanged.
+```

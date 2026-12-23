@@ -66,6 +66,12 @@ includes:
   - .apm/skills/format-modules/SKILL.md
   - .apm/skills/ingest-issue/SKILL.md
   - .apm/skills/ingest-issue/examples/handoff.md
+  - .apm/skills/map-feature/SKILL.md
+  - .apm/skills/map-feature/examples/README.md
+  - .apm/skills/map-feature/examples/operations.md
+  - .apm/skills/map-feature/examples/run-history.md
+  - .apm/skills/map-feature/examples/synchronization.md
+  - .apm/skills/map-feature/examples/vocabulary.md
   - .apm/skills/planning-swarm/SKILL.md
   - .apm/skills/simplify-code/SKILL.md
   - .apm/skills/warchive-agent-knowledge/SKILL.md

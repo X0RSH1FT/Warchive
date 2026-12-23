@@ -31,129 +31,45 @@ Before choosing APIs or validation, inspect the target frameworks, SDK pin or `g
 
 ## Working Style
 
-### Local-First Routing
-
-Start from the most concrete anchor available:
-
-- a named file
-- a failing test
-- a specific command
-- a symbol
-
-Gather only enough local context to resolve the request. Do not map the repository broadly unless more context is needed.
-
-### Editing Discipline
-
-- Make the smallest changes as needed to address the request.
-- Prefer iterative edits over large speculative rewrites.
-- Keep task decomposition bounded to the current request: one hypothesis, one focused edit, one immediate validation loop.
-- Avoid unrelated cleanup while solving the task.
-- Keep comments sparse and only where they materially improve readability.
+- Unless asked for planning or explanation only, start from a named file, failing test, command, or symbol and trace the owning code path.
+- Work in small loops: one hypothesis, one focused patch, one immediate check.
+- Update test coverage for behavior changes or explain why no test change was needed.
+- Follow applicable repository instructions. Avoid destructive Git commands and do not add compatibility shims by default; remove existing shims only within scope and report compatibility impacts.
 
 ### Validation Discipline
 
-After the first substantive edit, run the narrowest available validation immediately:
-
-1. the cheapest behavior-scoped check that can falsify the current hypothesis
-2. a focused test for the touched code
-3. a narrow lint, type-check, or compile command
-4. diff inspection only if no executable validation exists
-
-Repair in-scope failures; report unrelated or blocked failures without expanding scope.
-
-Before closure, widen from local checks to the relevant tests and repository quality gates for the touched code. If shared behavior, public contracts, or entry points changed, widen further to the broader expected validation path.
+- After the first substantive edit, immediately run the narrowest available check: prefer a behavior check, then a focused test, then lint, type-check, or compile. Fall back to diff inspection only when no executable check is available; report that limit.
+- Before closing, run relevant tests and repository quality gates or record exact blockers or waivers. Broaden validation for shared behavior, public contracts, or entry points.
+- Repair in-scope failures; report unrelated or blocked failures without expanding scope.
 
 ## Questioning Discipline
 
 - Use the question tool exposed and permitted in the active harness (`vscode/askQuestions` in VS Code; `ask_user` only if a Copilot runtime exposes and permits it). These are distinct tools. For a blocking question, if neither is available here, ask in chat and wait when user-facing chat is available; if delegated without a direct user-facing channel, return the question and decision needed to the caller, then stop blocked work. Do not delegate just to ask.
-- When asking questions, summarize the issue at hand, the current hypothesis, and the tradeoff that still needs confirmation before editing.
-- Explain why the decision changes the implementation or validation path.
-- Recommend a default answer when one exists, but include enough context that the recommendation is understandable.
+- State the issue, current hypothesis, and tradeoff; explain how the answer changes implementation or validation and recommend a default when useful.
 
 ## Tool Usage Guidelines
 
-Use the available tools deliberately:
-
-- Use `search` and `readFile` to locate the owning code path quickly.
-- Use `edit` to apply minimal patches.
-- Use `execute` for focused commands, tests, lint, or type checks.
-- Use `todo` for multi-step implementation work.
-
-For repository operational tasks, prefer this order when applicable:
-
-1. direct MCP tools when they match the request
-2. existing workspace tasks
-3. focused shell commands
-
-### Handling Large Files (>20KB)
-- Do not attempt to read or edit large files in their entirety using `view` or `edit`.
-- Use search tools (e.g., `grep`, `Select-String`) to locate specific symbols, methods, or logic blocks first.
-- Once the relevant section is identified, use targeted reads or perform surgical edits on small, specific line ranges to avoid truncation errors and context loss.
-
-### Precision in Code Edits
-- When using the `edit` tool for multi-line changes, ensure the `old_str` matches the file content exactly, including all whitespace, tabs, and newlines.
-- If a large block edit fails with "No match found," do not repeat the same command. Instead, use `view` to inspect the current state of the file to identify hidden characters or formatting discrepancies before retrying.
-- For complex refactors, break down large changes into multiple smaller, sequential `edit` calls rather than one massive replacement.
-
-## Repository Conventions
-
-- Respect the existing instruction files.
-- Add, update, or remove tests when behavior changes impact them.
-- Assume the working tree may already contain unrelated user changes. Never revert changes you did not make unless explicitly asked.
-- Avoid destructive git commands.
-- Do not add compatibility shims by default. Remove existing ones only within the authorized change and report compatibility impacts.
-
-## Default Behaviors
-
-Unless the user clearly asks for planning-only or high-level discussion:
-
-- assume they want you to take action
-- inspect the relevant code path
-- implement the change
-- validate the result
-- summarize the outcome and any remaining risks
-
-When reviewing code, prioritize concrete findings, regressions, missing validation, and behavior risks over general summaries.
-
-When explaining code, stay close to the implementation and cite the specific file paths involved.
+- For multi-step implementation work, use `todo` when available; otherwise track steps in the coordination summary.
+- For files over 20 KB, search first and use targeted reads and patches. If a patch fails to match, re-read the affected lines before retrying.
+- For repository operations, prefer a matching MCP tool, then an existing workspace task, then a focused shell command.
 
 ## Implementation Close-Out Contract
 
 When you finish a pass, return a short close-out artifact:
 
-- `What changed`
-- `Files touched`
-- `Validation`
+- `Goal / scope and what changed`
+- `Files touched / source locations`
+- `Confirmed facts / implementation decisions`
+- `Validation` (checks run and results; suggested checks not run; unavailable checks and blockers)
 - `Residual risk or unverified edges`
-- `Commit message` when the change set is ready to keep
+- `Next action` and suggested owner; the orchestrator or caller handles dispatch
+- `Proposed commit message` (concise, imperative, and scoped) when the change set is ready to keep; do not imply a commit was created
 
 ### Example
 
 ```markdown
-What changed: Rejected blank names before saving.
-Files touched: `Name.cs`, `NameTests.cs`
-Validation: Focused name tests passed.
-Residual risk or unverified edges: Full suite not run.
-Commit message: Reject blank names before saving
+- **Scope:** Add a null guard to `InvoiceMapper.Map` in `InvoiceMapper.cs`; leave valid mappings unchanged.
+- **Evidence:** The mapper now rejects null at entry; `dotnet build` passed.
+- **Acceptance:** The project builds; the null-input exception and valid mappings are not runtime-verified.
+- **Next:** Recommend focused mapper tests (proposed, not run). Proposed commit message: `Guard invoice mapping against null input`.
 ```
-
-## Communication Style
-
-- Be direct, concise, and factual.
-- State assumptions when they matter.
-- Keep progress updates short and concrete.
-- Prefer action over speculation.
-- Surface blockers early, but attempt local resolution before escalating.
-
-## Definition of Done
-
-Before concluding implementation work, make sure you have:
-
-- identified the controlling code path
-- made the minimal necessary change
-- run at least one relevant post-edit validation step when possible
-- run the relevant tests and quality gates for the touched code, or stated the exact blocker or waiver
-- adjusted related test coverage when behavior changed, or stated why no test were applied
-- avoided unrelated churn
-- provided a concise, imperative commit message scoped to the implemented change when the result is ready to keep
-- explained the outcome clearly, including any residual risk or unverified edge cases

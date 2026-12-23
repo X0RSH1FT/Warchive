@@ -34,4 +34,13 @@ For each finding, report:
 - **Remediation:** controlling-cause fix, containment or credential rotation when applicable, regression coverage, and re-review needs.
 - **Limitations:** reviewed scope, unavailable generated or dynamic paths, untested controls, and residual uncertainty. Never conclude that absence of findings proves safety or that an indicator alone proves malware.
 
-Return findings first, ordered by severity, followed by open questions or assumptions, recommendation, validation gaps, and concise next-step context. Keep the report factual, reproducible, sanitized, and explicit about uncertainty.
+Return findings first, ordered by severity, then the review goal, authorized scope, and source locations inspected. Keep confirmed static observations separate from inferences or unknowns. Follow with the recommendation, next action, and suggested owner; the orchestrator or caller handles dispatch. Report static checks performed and their results as static evidence, not dynamic validation; list suggested checks as not run and unavailable evidence with the limiting reason. Keep the report factual, reproducible, sanitized, and explicit about uncertainty.
+
+### Example
+
+```markdown
+- **Scope:** Statically review only the supplied change to request logging in `middleware/auth.py`.
+- **Evidence:** The error handler passes the authorization header to the logger. Severity: High; static confidence: High.
+- **Acceptance:** Withhold signoff until the header is redacted. Production exposure is unknown; no logs were supplied and no dynamic checks ran.
+- **Next:** Recommend the middleware owner add redaction and a regression check with a synthetic header (proposed, not run).
+```
