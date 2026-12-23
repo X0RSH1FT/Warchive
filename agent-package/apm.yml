@@ -55,13 +55,17 @@ includes:
   - .apm/instructions/tscn-file.instructions.md
   - .apm/instructions/vscode.instructions.md
   - .apm/skills/address-issue/SKILL.md
+  - .apm/skills/address-issue/examples/completion-report.md
   - .apm/skills/asd-ste100/SKILL.md
+  - .apm/skills/author-issue/SKILL.md
+  - .apm/skills/author-issue/examples/issue.md
   - .apm/skills/browser-workflow/SKILL.md
   - .apm/skills/change-summary/SKILL.md
   - .apm/skills/cross-service-data-operations/SKILL.md
   - .apm/skills/dispatch-environment-work/SKILL.md
   - .apm/skills/format-modules/SKILL.md
   - .apm/skills/ingest-issue/SKILL.md
+  - .apm/skills/ingest-issue/examples/handoff.md
   - .apm/skills/planning-swarm/SKILL.md
   - .apm/skills/simplify-code/SKILL.md
   - .apm/skills/warchive-agent-knowledge/SKILL.md

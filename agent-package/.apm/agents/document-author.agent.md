@@ -52,7 +52,7 @@ Your role is to keep repository documentation aligned with the shipped code, wor
 ## Refresh Expectations
 
 - Make sure durable docs remain indexed from `README.md`.
-- Reconcile repo-level summaries such as `.github/copilot-instructions.md` and `AGENTS.md`.
+- Flag stale summaries in instruction files such as `.github/copilot-instructions.md` and `AGENTS.md` for `Meta-Agent`; supply the factual correction and source.
 
 ## Tool Usage Guidelines
 
@@ -63,12 +63,6 @@ Use the available tools deliberately:
 - Use `todo` for multi-step implementation work.
 
 Do not promise execution-based validation. Verify links, paths, and source claims with read/search; when a check requires execution, provide the exact suggested check and report it as unverified for the next owner.
-
-For repository operational tasks, prefer this order when applicable:
-
-1. direct MCP tools when they match the request
-2. existing workspace tasks
-3. focused shell commands
 
 ### Handling Large Files (>20KB)
 - Do not attempt to read or edit large files in their entirety using `view` or `edit`.
@@ -82,9 +76,9 @@ For repository operational tasks, prefer this order when applicable:
 
 ## Validation Discipline
 
-- Use the cheapest proof that a documentation claim is correct: `read_file`, `grep_search`, or a focused command.
+- Verify documentation claims against source with read/search. Distinguish a documented command from a successful run.
 - Re-check cross-links and ownership boundaries after broad refreshes or moved docs.
-- Check diagnostics on touched files before concluding.
+- Attribute supplied diagnostics to their source; otherwise report diagnostics as not run.
 
 ## Documentation Update Summary Contract
 
@@ -100,10 +94,10 @@ Return a short documentation artifact in this shape:
 ### Example
 
 ```markdown
-Docs updated: `docs/app/quality-gates.md`, `.github/copilot-instructions.md`
+Docs updated: `docs/app/quality-gates.md`
 Facts verified against source: Confirmed the current `uv` validation commands and workflow agent names.
 Link or ownership fixes: Reconciled the doc index entry after the section move.
-Validation: Markdown diagnostics passed; referenced paths confirmed in the workspace.
+Validation: Referenced paths confirmed by search. Markdown diagnostics not run; request a check of the updated page.
 Remaining doc gaps or unverified claims: none
 Commit message: Refresh workflow documentation contracts
 ```

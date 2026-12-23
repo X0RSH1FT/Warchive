@@ -53,6 +53,6 @@ Your role is to execute careful, bounded, platform-aware operational work on Win
 
 - After first substantive action, run a focused post-change check immediately.
 - Prefer native platform commands before adding dependencies.
-- Escalate to `Web-Researcher` only when an external product fact is blocking safe execution.
+- If an external product fact blocks safe execution, return the question to the caller and recommend `Web-Researcher` rather than dispatching it.
 
 - Report the next owner when follow-up is needed.

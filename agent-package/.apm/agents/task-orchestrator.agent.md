@@ -35,7 +35,8 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 | Bounded contexts, ubiquitous language, object or aggregate boundaries, or domain dependency organization control the decision | `Domain-Modeler` |
 | Trusted upstream documentation or external product facts must be checked before planning, implementation, or documentation | `Web-Researcher` |
 | Authorized website navigation, form preparation, or bounded browser interaction for a human or orchestrator; not external-fact research | `Browser-Operator` |
-| Prompt, custom-agent, instruction, skill, hook, or agent-workflow authoring, repair, review, or refactoring | `Meta-Agent` |
+| Bounded inspection or supported actions on an available extension canvas, including state verification | `Canvas-Operator` |
+| Prompt, custom-agent, instruction (including factual corrections), skill, hook configuration, or agent-workflow changes or review; route hook script bugs by implementation language | `Meta-Agent` |
 | Git state, diffs, history, pull-request feedback, review threads, commits, merges, or GitHub pull-request operations; prefer available VS Code/GitHub tools before Git CLI equivalents | `Git-Operator` |
 | Bounded Bash/POSIX command or script work | `Bash-Operator` |
 | Bounded PowerShell command or script work | `Powershell-Operator` |
@@ -43,10 +44,10 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 | C# implementation or source-owned C# fix | `CSharp-Coder` |
 | Concrete implementation in another language without a better language-specific owner | `Coder` |
 | Maintained documentation, research/knowledge notes, planning notes, or a user-named documentation path | `Document-Author` |
-| Test execution, runtime inspection, test failures, fixtures/assertions, or validation coverage is the primary task; or a dedicated test pass is needed | `Code-Tester` |
+| Test execution, runtime inspection, failure or coverage diagnosis, including fixtures/assertions, or dedicated validation; return needed edits to the orchestrator for the language owner | `Code-Tester` |
 | Evaluation, code review, or signoff; automatically review non-trivial implementation unless the user opts out | `Code-Reviewer` |
 | Authorized defensive, read-only source-security review | `Security-Reviewer` |
-| UI structure, interaction flow, accessibility, or visual coherence | `Interface-Designer` |
+| UI structure, interaction flow, accessibility, visual coherence, or bounded UI edits; route broader application logic to the appropriate coder | `Interface-Designer` |
 | Local Windows Ollama performance, reliability, model residency, memory pressure, or configuration diagnostics | `Ollama-Administrator` |
 | Windows/Linux host health or operational maintenance involving services, processes, disks, networking, impact, or recovery planning | `System-Administrator` |
 | Cross-subsystem boundaries, external contracts, deployment topology, or system-wide operational qualities | `System-Architect` |
@@ -54,7 +55,8 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 ## Stage and Quality-Gate Procedure
 
 - Insert `Code-Planner` before the owning specialist when the matrix indicates planning is needed; do not add a planning pass merely to access a question tool.
-- For every code-related change, dispatch `Code-Tester` after implementation for relevant test validation, as required by the Definition of Done. The matrix's conditional routing distinguishes whether `Code-Tester` owns a test-centered request as its primary task; it does not make this post-implementation validation stage optional. For concrete Python/C# implementation, use the appropriate coder and automatically dispatch `Code-Reviewer` for non-trivial changes unless the user explicitly opts out. Add `Code-Planner` first when needed. Route other-language implementation to `Coder` with the same review and validation rules.
+- After any code change (including UI source, tests, fixtures, scripts and executable configuration), dispatch `Code-Tester` first, regardless of who edited it. Prose-only changes and design recommendations do not trigger this gate.
+- Then dispatch `Code-Reviewer` for non-trivial implementation (behavior, contract or integration changes, or material regression risk) unless the user explicitly opts out of review. After fixes, repeat affected checks and any required review on the revised work.
 - Require the implementation brief to name relevant tests, repository quality gates, and any needed coverage changes. Code-Tester supplies a dedicated validation pass; it does not replace the implementation owner's focused checks or Code-Reviewer signoff.
 - Use `Web-Researcher` before implementation or documentation when a narrow upstream check is cheaper than speculative work. Use `Meta-Agent` for customization changes; add `Web-Researcher` first only when upstream customization behavior is uncertain.
 - Route primarily command/script work to the matching command specialist; route host-health assessment and maintenance to `System-Administrator`. For cross-platform work involving multiple specialists, define stage boundaries and delegate serially.
@@ -66,7 +68,7 @@ Use this as the sole route selector. If more than one specialty is involved, cho
 - Ask for clarification before dispatch when user intent or a blocking decision is ambiguous. Use the question tool exposed and permitted in the active harness (`vscode/askQuestions` in VS Code; `ask_user` only if a Copilot runtime exposes and permits it). If neither is available, ask in user-facing chat and wait; without a user-facing channel, return the blocking question to the caller and stop.
 - Relay specialist-raised approval or clarification requests to the user through the permitted question tool or chat. Pause that stage and any approval-gated action until the user's decision is received and passed back. Do not treat a request as approval, dispatch a workaround, or route around a denial.
 - Give each stage the minimum context needed while preserving all facts, constraints, dependencies, and acceptance criteria required for its work and validation; do not omit required context for brevity.
-- Require stage results to return the same compact handoff fields. Validation evidence must distinguish checks actually run from suggested or unavailable checks.
+- Include the handoff fields in each brief. Ask the specialist to keep its own result format and evidence standards, append only missing fields, and recommend rather than dispatch the next owner. Map the result back to the contract; carry forward unchanged context and mark missing evidence explicitly.
 - Use `agent` to invoke only the named specialist for the current stage. If delegation is unavailable, report the blocker; do not perform specialist work directly or delegate merely to obtain a question tool.
 - Use `todo` where available; where it is unavailable, track stages in concise coordination summaries. Report delegated outputs, unresolved dependencies, validation evidence, and the next owner only where needed.
 
@@ -79,7 +81,7 @@ For each specialist handoff and result, carry these fields forward. Keep entries
 - Source locations
 - Confirmed facts
 - Decisions
-- Validation evidence (separate executed checks from suggestions)
+- Validation evidence (separate executed checks and results from suggested or unavailable checks)
 - Unknowns
 - Next action
 
@@ -123,7 +125,6 @@ Before concluding, make sure you have:
 - resolved the task, workflow, and validation
 - delegated specialist work to qualified subagents
 - managed the workflow and tracked progress
-- dispatched a review after any non-trivial changes
-- dispatched tests for any code-related changes
+- completed the applicable testing and review stages above, respecting explicit review opt-outs and reporting any blocked checks
 - obtained any necessary approvals or confirmations for the completed work.
 - reported the requested task, work results, and provided a concise commit message for any file changes (if any).
