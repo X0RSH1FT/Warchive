@@ -25,6 +25,12 @@ Control iteration, not the underlying task. Follow the requested task's instruct
 4. For repository work, confirm repository, worktree, branch, integration target, current revision and ownership. Read applicable instructions and only relevant feature or task context. Inspect in-flight changes and concurrent activity. Stop on ambiguous ownership or unexplained edits; never discard them. Keep writes inside the authorized boundary.
 5. Use a compact in-session record unless durable state is requested. For scheduled or resumed work require a caller-designated durable location outside tracked content, exclusive execution and a finite overall run budget. If unavailable, stop before mutation. See the [user guide](./user-guide.md) for the runner contract.
 
+## Optional consultation
+
+When requested, carry the consultation policy into each selected unit. Check the trigger and remaining time, per-unit and overall consultation limits before dispatch. Record the attempt before dispatch and the decision afterward. Advice is not another iteration, verified progress or permission to retry.
+
+Include the policy, counts by stable unit ID, total attempts, pending requests and relevant decisions in the checkpoint. On resume, reconcile pending requests without repeating them blindly. Preserve counts across retries, reselection and fresh sessions. If required advice is unavailable, pause the affected unit and apply the normal independent-work and stop rules.
+
 ## Iterate
 
 1. Refresh mutable facts and reconcile any unfinished action first. Reuse stable sources. Check the objective before selecting work, including on the first pass.

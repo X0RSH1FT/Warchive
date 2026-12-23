@@ -111,6 +111,58 @@ all observed failures have drafts or the report is healthy. --max-duration 5m
 
 Define one verifiable result per unit. A repeated search or unchanged alert is not progress. See [simplification](./examples/code-simplification.md) and [status checks](./examples/status-check.md).
 
+## Consult a specialist
+
+Add `/consult-agent` to the same prompt as the task. By default, the agent asks for advice only when focused investigation leaves no reliable technical next step. The original agent still owns the work and must verify the result.
+
+```text
+/address-issue example/game#124
+/consult-agent astra 6.3 code-planner
+```
+
+For a standalone second opinion without implementation, use `now`:
+
+```text
+/consult-agent --model "astra 6.3" --agent System-Architect --when now
+--focus "Can we queue notifications while keeping stock reservations synchronous?"
+```
+
+For a parent issue, require advice before choosing each unit's approach:
+
+```text
+/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5
+/consult-agent astra 6.3 code-planner --when always --required --max-total-consults 5
+```
+
+For a specific risk, describe the condition in quotes:
+
+```text
+/ralph-loop /simplify-code Target: src\simulation --max-iterations 5
+/consult-agent astra 6.3 --when "a refactor could change replay order"
+--max-consults 1 --max-total-consults 2
+Keep changes local. Verify replay checksums after each refactor.
+```
+
+| Option | How to use it |
+| --- | --- |
+| `[model] [agent]` | Omit either. Defaults: session model and `Code-Planner`. Use `--model` and `--agent` for ambiguous names. |
+| `--when` | `blocked` (default), `always` (each unit), `now` (once), `complex` (competing approaches), `failure` (unexplained failure), `risk` (material impact), or a quoted condition |
+| `--focus` | Ask a narrower question about the current problem. |
+| `--max-consults N` | Limit dispatches per unit, including retries. Default: 1. |
+| `--max-total-consults N` | Limit dispatches across the objective. Without it, only per-unit and parent workflow limits apply. |
+| `--required` | Pause affected work if triggered advice cannot be obtained. Does not change the trigger. |
+
+Use positive whole numbers for consultation limits. These cap requests, not tokens or charges. With `--resume`, repeat the policy and keep the same checkpoint. Failed and interrupted dispatches still count. A required consultation that exceeds the budget blocks that unit, not independent work.
+
+Model names are examples. Verify delegation and model selection in your host before scheduling. If only the first slash command loads, include this instruction in the loop prompt:
+
+```text
+Use the consult-agent skill with Astra 6.3 and Code-Planner only for
+technical blockers. Allow one consultation per unit and three overall.
+```
+
+If the host cannot honor the requested model or role, expect a report rather than a silent substitution. Optional consultation permits continuing only with an independently supported approach.
+
 ## Control the budget
 
 | Option | Default | Use |

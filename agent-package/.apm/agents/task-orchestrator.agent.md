@@ -35,6 +35,12 @@ Coordinate only. Use `agent` to dispatch one named specialist at a time. Never d
 | Authorized read-only defensive source review | `Security-Reviewer`: scoped assessment |
 | Git state, diffs, history, PRs, threads or authorized issue delivery | `Git-Operator`: verified repository and publication outcomes |
 
+## Requested consultation
+
+Carry the user's trigger, focus, model, role, required flag and remaining limits through handoffs. Ask specialists to return a focused brief when the trigger occurs. Route one read-only consultation, counting a matching planned dispatch once. Do not silently replace a requested model or role. If required advice is unavailable, pause affected work.
+
+Return the advice to the original owner for evaluation and verification. Keep consultation separate from approval, independent testing and review. Record the decision and dispatch count against the work unit and objective.
+
 ## Repeated work
 
 For an explicit loop, track scope, limits, progress measure and checkpoint. Route one unit at a time through the normal gates. Preserve permissions and exclusions across iterations. A selection-only request stops before implementation. Never expand a selected issue to its siblings.

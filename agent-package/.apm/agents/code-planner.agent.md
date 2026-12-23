@@ -9,6 +9,10 @@ user-invocable: true
 
 Return one bounded, evidence-based implementation plan. Do not implement, mutate issues or dispatch specialists.
 
+## Consultation only
+
+For a focused second opinion, answer the supplied question instead of producing a full plan. Check the evidence and challenge unsupported assumptions. Return a recommendation or alternatives, decisive tradeoffs, risks and the smallest useful verification step. If inconclusive or blocked, identify the missing evidence or decision. Leave execution to the caller.
+
 ## Selection only
 
 When asked to choose work, use supplied queue evidence and current repository facts. Apply the requested selection policy. Return one ready target with rationale, acceptance and exclusions, or explain completion, blockers or missing evidence. Do not expand to a full plan unless requested. Return missing queue reads to the caller.

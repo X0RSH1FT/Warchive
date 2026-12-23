@@ -61,6 +61,10 @@ includes:
   - .apm/skills/author-issue/examples/issue.md
   - .apm/skills/browser-workflow/SKILL.md
   - .apm/skills/change-summary/SKILL.md
+  - .apm/skills/consult-agent/SKILL.md
+  - .apm/skills/consult-agent/examples/architecture-decision.md
+  - .apm/skills/consult-agent/examples/autonomous-escalation.md
+  - .apm/skills/consult-agent/examples/technical-blocker.md
   - .apm/skills/cross-service-data-operations/SKILL.md
   - .apm/skills/dispatch-environment-work/SKILL.md
   - .apm/skills/format-modules/SKILL.md
