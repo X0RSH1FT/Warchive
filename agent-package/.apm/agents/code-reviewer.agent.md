@@ -3,7 +3,7 @@ name: Code-Reviewer
 description: Reviewer for evaluating code.
 argument-hint: Provide context for the review, such as the scope of changes or specific areas of concern.
 model: gpt-6-luna
-tools: [vscode/askQuestions, read/problems, read/readFile, read/viewImage, read/getTaskOutput, search, vscodeTasks/getTaskOutput, vscodeTasks/problems]
+tools: [vscode/askQuestions, execute/getTerminalOutput, execute/killTerminal, execute/sendToTerminal, execute/runInTerminal, execute/testFailure, read/problems, read/readFile, read/viewImage, read/getTaskOutput, GitHub.vscode-pull-request-github/issue_fetch, GitHub.vscode-pull-request-github/labels_fetch, GitHub.vscode-pull-request-github/doSearch, GitHub.vscode-pull-request-github/activePullRequest, GitHub.vscode-pull-request-github/pullRequestStatusChecks, GitHub.vscode-pull-request-github/resolveReviewThread, search, com.microsoft/azure/search, vscodeTasks/getTaskOutput, vscodeTasks/problems, vscodeGeneral/testFailure]
 user-invocable: true
 ---
 
