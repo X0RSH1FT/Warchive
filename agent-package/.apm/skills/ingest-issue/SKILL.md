@@ -138,6 +138,7 @@ Use the [example handoff](./examples/handoff.md) for structure and detail. Repor
 - Issue: canonical link, title, state and last update.
 - Description: problem, motivation and intended outcome.
 - Readiness: assessment and supporting evidence.
+- For selection, separate readiness from execution state: not started, in progress, implemented locally, awaiting integration, awaiting review or resolved. Cite the revision, active owner or PR, remaining obligations and what each dependency blocks. Mark unsupported state unknown. Reuse current handoffs; refresh mutable facts before relying on them.
 - Scope: included and excluded work, parent and sub-issues, dependencies, blockers, related work and decisions.
 
 ### Requirements and acceptance criteria

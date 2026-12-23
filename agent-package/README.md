@@ -21,6 +21,10 @@ This opt-in APM package's `.apm/agents/`, `.apm/instructions/`, and `.apm/skills
 
 The manifest's `type: hybrid` is valid for mixed instruction/skill packages, but APM currently discovers deployable primitives from their content and target support; the type does not declare every included file type.
 
+## Issue workflows and bounded loops
+
+See the [user guide](.apm/skills/ralph-loop/user-guide.md) for read-only issue selection, single-issue delivery, parent completion, reusable loops and scheduled worktree runs. The guide is installed with `ralph-loop`; scheduling requires an external runner.
+
 ## Maintain and verify
 
 Run the **Check APM package** VS Code task, or from the repository root in PowerShell run the read-only package check after changes and before packing:

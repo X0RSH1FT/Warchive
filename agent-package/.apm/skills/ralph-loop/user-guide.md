@@ -1,0 +1,154 @@
+# User guide: select work, deliver issues and run bounded loops
+
+Start with a read-only preview. Once the selection looks right, run one issue or repeat until the parent is resolved. The loop also works with non-issue tasks.
+
+## Quick start
+
+Use one prompt at a time. Replace `example/game#120` with your parent issue. A bare `#120` works when the repository is unambiguous.
+
+| Goal | Chat prompt |
+| --- | --- |
+| Preview the next issue | `/next-issue example/game#120` |
+| Implement one selected issue, local only | `/address-issue /next-issue example/game#120 --no-commit --no-comment --no-artifacts` |
+| Deliver one selected issue | `/address-issue /next-issue example/game#120` |
+| Work through the parent | `/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m` |
+
+**Delivery is enabled by default.** An unrestricted issue execution can commit, push, publish evidence, comment and close eligible issues. A PR requires `--pr`. Preview with selection alone if you do not want changes.
+
+These are chat instructions, not shell commands or a guaranteed slash-command parser. Install the skills you intend to use and check that the host discovers them in a new chat. If only the first slash command is recognized, name the other workflows explicitly:
+
+```text
+/ralph-loop Use next-issue to choose one ready issue under example/game#120,
+then use address-issue only on that selection. Refresh after each verified unit.
+Stop when the parent is resolved or no independent work can proceed.
+Limit this run to 5 units or 45 minutes. Do not open a PR.
+```
+
+If the host cannot load a requested workflow, supply its instructions or stop. Do not assume that typing a second slash loaded it.
+
+## Choose a workflow
+
+### Understand or refine an issue
+
+```text
+/ingest-issue example/game#120
+/author-issue example/game#128 --draft
+/author-issue Create an issue for inventory stack splitting --draft
+```
+
+Ingestion is read-only. It returns requirements, acceptance criteria, dependencies and readiness. Draft mode prepares proposed issue content without publishing. Remove `--draft` only when you want the requested issue created or updated. For context before a conversation fork, ask the agent to return the handoff and wait for instructions.
+
+### Select without changing anything
+
+```text
+/next-issue
+/next-issue Repository: example/game
+/next-issue Parent: example/game#120
+/next-issue Milestone: "Inventory MVP"
+/next-issue Label: "ready"
+/next-issue Issues: example/game#124, example/game#126
+```
+
+The interactive default is the current repository. For automation, always specify a boundary. A parent includes nested descendants. Dependencies constrain eligibility; priority and work unblocked determine the preferred candidate. A blocked transfer issue does not prevent independent icon work.
+
+| Result | What to do |
+| --- | --- |
+| `SELECTED` | Inspect the target, rationale, exclusions and expected proof. Selection does not reserve it. |
+| `COMPLETE` | Stop. The result applies only to the inspected scope. |
+| `BLOCKED` | Resolve the named prerequisites or decisions before retrying. |
+| `INDETERMINATE` | Restore missing access or evidence. An incomplete listing is not an empty queue. |
+
+### Address one issue
+
+```text
+/address-issue example/game#124
+/address-issue /next-issue
+/address-issue /next-issue example/game#120 --pr
+/address-issue /next-issue example/game#120 --no-push --no-comment --no-artifacts
+```
+
+A direct reference uses the issue's normal scope, including applicable sub-issues. With `next-issue`, the parent is a **search boundary**. Only the selected issue is addressed. The last example keeps a verified commit local and suppresses uploads and comments.
+
+| Directive | Effect |
+| --- | --- |
+| `--no-commit` | Leave edits local; also skip push, PR and closure |
+| `--no-push` | Keep commits local; also skip PR and closure |
+| `--no-artifacts` | Skip uploads, not evidence collection or reporting |
+| `--no-comment` | Skip issue comments, not the user report |
+| `--no-close` | Prevent explicit and automatic closure |
+| `--pr` | Opt into a PR, not merge or auto-merge |
+
+Apply the same directives to every iteration. Resolve conflicting options before starting. Open issues awaiting integration, review or intentional non-closure are not new implementation targets. If your objective requires closure but you disabled it, expect a stop with remaining work, not an endless retry.
+
+### Resolve a parent
+
+```text
+/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m
+```
+
+Use a dedicated worktree on the intended branch. The loop checks current owners, worktree state, dependencies and evidence before each selection. Each unit addresses one issue. It can skip a blocked candidate when an independent one is safe. After children are resolved, it checks the parent's own requirements, evidence, integration and reporting. It never treats a pending PR as a merge.
+
+Review the consolidated report for each issue's result, verification artifacts, delivery links, unresolved work and resume condition. See the [worked parent example](./examples/issue-delivery.md).
+
+### Reuse the loop for other tasks
+
+```text
+/ralph-loop /simplify-code Target: src\reports --max-iterations 3
+Verify each change with report tests. Keep edits local.
+```
+
+```text
+/ralph-loop /map-feature refresh --max-iterations 3
+Inspect synchronization and run history. Correct one supported drift item
+per unit. Stop when both areas agree with source or require a decision.
+```
+
+```text
+/ralph-loop Check the staging worker health report. Draft a response for
+each distinct failure. Do not send, restart or change anything. Stop when
+all observed failures have drafts or the report is healthy. --max-duration 5m
+```
+
+Define one verifiable result per unit. A repeated search or unchanged alert is not progress. See [simplification](./examples/code-simplification.md) and [status checks](./examples/status-check.md).
+
+## Control the budget
+
+| Option | Default | Use |
+| --- | --- | --- |
+| `--max-iterations 5` | 10 | Cap work units per invocation |
+| `--max-duration 30m` | 60m | Cap elapsed time; use `s`, `m` or `h` |
+| `--max-retries 1` | 2 | Limit additional attempts per failed action |
+| `--max-no-progress 2` | 2 | Stop after consecutive units without verified progress |
+| `--resume` | Off | Reconcile a named durable checkpoint with live state |
+
+Use positive whole numbers, except retries may be zero. A known blocker stops work immediately when no independent action remains. Limits are ceilings, not targets.
+
+## Schedule fresh sessions
+
+The skill does not install a scheduler. Use a runner that can open the correct worktree, pass the prompt, enforce a timeout, persist state and read the final result. Verify these capabilities before unattended use.
+
+1. Choose one repository, dedicated worktree, branch, integration target and objective. Confirm a clean start, permitted actions, GitHub access and required validation tools. Do not share the checkout with another writer.
+2. Configure the runner to exclude overlapping jobs for the same worktree and objective, including across retries. Set a hard timeout and a finite overall cap such as 10 units and 12 launches. Keep the checkpoint in private runner storage outside tracked files.
+3. Run the first invocation manually. Supply the resolved worktree and checkpoint location through the runner. Do not use `--resume` on a missing record.
+
+```text
+/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 1 --max-duration 25m
+Use the current dedicated inventory worktree, branch inventory, integration target main.
+Use the runner-provided durable checkpoint named inventory. Limit the whole job
+to 10 units and 12 launches. Never open a PR or merge.
+```
+
+4. Verify the checkpoint and final JSON result. For each subsequent authorized invocation, send the **same prompt** with `--resume`. Keep the target, directives and overall limits unchanged. A checkpoint records facts, not permission.
+5. Parse the final JSON object, not intermediate reports. Confirm its checkpoint, objective and counters match runner state. Apply the following policy, releasing the execution lock on exit:
+
+| Status | Runner action |
+| --- | --- |
+| `COMPLETE` | End the job successfully. |
+| `LIMIT_REACHED` | Start another bounded session only if work remains, state is consistent, progress is verified and overall budget remains. Otherwise pause. |
+| `BLOCKED` or `AWAITING_APPROVAL` | Pause until the prerequisite or decision changes. |
+| `NO_PROGRESS`, `FAILED` or `INDETERMINATE` | Stop and investigate before resuming. |
+| Missing or invalid result, timeout or interrupted write | Stop automatic retries. Reconcile pending effects before another launch. |
+
+Use runner-managed atomic checkpoint updates or a supported atomic file replacement. Save the current unit and intended action before external effects; record verified results afterward. Keep the previous valid record recoverable. Do not persist credentials, raw private logs or unrelated content. See the [example checkpoint and runner response](./examples/issue-delivery.md).
+
+If a run was interrupted, inspect the worktree, remote commits, PRs, issue comments and evidence before replaying anything. Do not reset the worktree, overwrite an unknown checkpoint or repeat an uncertain publication. Resolve mismatches with the owner first.

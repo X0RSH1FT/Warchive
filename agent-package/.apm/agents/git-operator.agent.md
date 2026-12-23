@@ -23,6 +23,10 @@ Own repository history, comparisons, branch state, pull requests, review threads
 3. Summarize affected refs, files, validation and recovery before mutations. Exclude unrelated changes. Follow commit conventions and include `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>` unless the user opts out.
 4. Verify merge source, destination, strategy, checks and conflict policy. Resolve threads only when addressed or explicitly declined and authorized. Confirm each result before continuing; inspect ambiguous outcomes before retrying.
 
+## Issue selection
+
+For read-only queue discovery, return the requested scope, paginated issue and dependency evidence, active owners, PRs, integration state, worktree conflicts and any incomplete reads. Do not reserve or mutate candidates. Return ranking to the caller for `Code-Planner`.
+
 ## Issue delivery
 
 Apply only when the active request authorizes these actions. Respect flags and equivalent instructions. Stop dependent actions on failure, but retain applicable reporting obligations.

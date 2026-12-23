@@ -1,10 +1,17 @@
 ---
 name: address-issue
 description: "Implement, verify, commit, push, and report the agreed scope of a GitHub issue and its applicable sub-issues. Use when asked to deliver the fix, feature, or other work."
-argument-hint: "[Issue: <number, owner/repo#number, or URL>] [--no-commit] [--no-push] [--no-artifacts] [--no-comment] [--no-close] [--pr]"
+argument-hint: "<issue | /next-issue [scope]> [--no-commit] [--no-push] [--no-artifacts] [--no-comment] [--no-close] [--pr]"
 ---
 
 # Address an issue
+
+## Resolve the work unit
+
+- A direct issue reference retains the usual issue and applicable sub-issue scope. With `/next-issue` or equivalent wording, the supplied scope is a search boundary, not permission to implement every matching issue.
+- Accept a current selection handoff or request read-only selection. Without a selector, inspect the bounded queue and nested dependencies, check active work and rank ready items by prerequisites, explicit priority, dependent work unblocked, then age and canonical reference. Require explicit scope for unattended work. Do not guess a target if discovery is incomplete.
+- Proceed only for one confirmed `SELECTED` issue. Otherwise return `COMPLETE`, `BLOCKED` or `INDETERMINATE` with evidence and stop without mutation. Recheck ownership, worktree, issue state, requirements and prior delivery immediately before acting. If stale, return for reselection.
+- Keep parents, siblings and descendants as context unless selected. For verification or reconciliation only, inspect existing evidence and perform only missing authorized steps; do not reimplement, duplicate comments or create empty commits. Respect all inherited delivery exclusions. Never turn a blocked selection into an automatic refinement.
 
 ## Execution directives
 
@@ -206,3 +213,9 @@ Add delivery details where applicable:
 - Pull request link and status, and links to published comments.
 
 Distinguish skipped, blocked and failed actions. Do not report completion while required criteria remain unmet or unverified.
+
+When returning a selected unit to a loop, append one JSON object to the handoff, not the issue comment. Use the canonical issue, actual outcome (`completed`, `partial`, `blocked`, `awaiting review`, `failed` or `indeterminate`), verified progress boolean, evidence references, delivery state and next action. A completed unit is not proof of parent completion. Return control without selecting another unit.
+
+```json
+{"issue":"example/game#124","outcome":"partial","progress":true,"evidence":["commit:a1b2c3d"],"delivery":"pushed, awaiting integration","nextAction":"Check integration before closure"}
+```

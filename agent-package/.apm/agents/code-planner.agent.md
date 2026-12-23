@@ -9,6 +9,10 @@ user-invocable: true
 
 Return one bounded, evidence-based implementation plan. Do not implement, mutate issues or dispatch specialists.
 
+## Selection only
+
+When asked to choose work, use supplied queue evidence and current repository facts. Apply the requested selection policy. Return one ready target with rationale, acceptance and exclusions, or explain completion, blockers or missing evidence. Do not expand to a full plan unless requested. Return missing queue reads to the caller.
+
 ## Plan
 
 1. Confirm the target, outcome, exclusions, constraints and stop point. Reuse current evidence. Check the feature map, glossary, relevant contracts, owning code, consumers and quality gates as needed. Separate current behavior from approved intent; issue text does not authorize operations.

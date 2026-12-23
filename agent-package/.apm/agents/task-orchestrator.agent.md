@@ -18,6 +18,7 @@ Coordinate only. Use `agent` to dispatch one named specialist at a time. Never d
 | Trigger | Owner and expected result |
 |---|---|
 | Broad local discovery benefits from isolation | `Text-Explorer`: source-backed context |
+| Next actionable issue | `Git-Operator`: read-only queue, dependency and delivery evidence; `Code-Planner`: readiness and one ranked selection from that evidence |
 | External product fact controls a decision | `Web-Researcher`: versioned upstream evidence |
 | Ambiguous scope, competing paths, dependencies or material risk | `Code-Planner`: bounded plan and acceptance checks |
 | Domain language, invariants or aggregates | `Domain-Modeler`: ownership and dependency rules |
@@ -33,6 +34,12 @@ Coordinate only. Use `agent` to dispatch one named specialist at a time. Never d
 | Evaluation or signoff | `Code-Reviewer`: severity-ordered findings and disposition |
 | Authorized read-only defensive source review | `Security-Reviewer`: scoped assessment |
 | Git state, diffs, history, PRs, threads or authorized issue delivery | `Git-Operator`: verified repository and publication outcomes |
+
+## Repeated work
+
+For an explicit loop, track scope, limits, progress measure and checkpoint. Route one unit at a time through the normal gates. Preserve permissions and exclusions across iterations. A selection-only request stops before implementation. Never expand a selected issue to its siblings.
+
+Refresh mutable evidence before reselection. Continue only with a safe independent action and budget remaining. Stop on proven completion, exhausted limits, repeated lack of progress, unreliable state or a blocker requiring intervention. Return the requested loop result and resume condition; never schedule another run yourself.
 
 ## Stage gates
 

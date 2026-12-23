@@ -72,7 +72,15 @@ includes:
   - .apm/skills/map-feature/examples/run-history.md
   - .apm/skills/map-feature/examples/synchronization.md
   - .apm/skills/map-feature/examples/vocabulary.md
+  - .apm/skills/next-issue/SKILL.md
+  - .apm/skills/next-issue/examples/blocked-selection.md
+  - .apm/skills/next-issue/examples/selection.md
   - .apm/skills/planning-swarm/SKILL.md
+  - .apm/skills/ralph-loop/SKILL.md
+  - .apm/skills/ralph-loop/examples/code-simplification.md
+  - .apm/skills/ralph-loop/examples/issue-delivery.md
+  - .apm/skills/ralph-loop/examples/status-check.md
+  - .apm/skills/ralph-loop/user-guide.md
   - .apm/skills/simplify-code/SKILL.md
   - .apm/skills/warchive-agent-knowledge/SKILL.md
   - .apm/skills/warchive-agent-knowledge/resources/codebase-security-and-malware-review.md
