@@ -37,7 +37,13 @@ Include the policy, counts by stable unit ID, total attempts, pending requests a
 2. Select one eligible unit. Exclude already verified work and unchanged failed or blocked candidates. A local blocker need not prevent independent work if the boundary remains safe. If nothing qualifies, classify the reason now; do not poll.
 3. Record intent before a consequential action. Execute only the selected unit. Preserve all task-specific directives. On ambiguous results inspect actual state before retrying. Retry only a confirmed transient failure or a changed approach with new evidence. Never repeat an unconfirmed external mutation.
 4. Verify the outcome against the agreed measure. Record evidence and update the checkpoint. Count only demonstrable advances toward the objective, not attempts, plans, repeated reads or unverified edits. Reset the no-progress count only on verified progress. Avoid duplicate delivery or reporting.
-5. Refresh objective and remaining work. Stop immediately on completion, a global blocker, unsafe state or a required decision. Otherwise enforce no-progress and budget limits before continuing. A final read-only assessment does not consume another unit. Do not start a nested loop.
+5. Refresh objective and remaining work. Stop immediately on completion, a global blocker, unsafe state or a required decision preventing all safe work. Otherwise enforce no-progress and budget limits before continuing. A final read-only assessment does not consume another unit. Do not start a nested loop.
+
+## Parent issue delivery
+
+With `address-issue` and `next-issue`, keep the original parent tree as the objective across follow-ups unless the user changes it. One selection ends one iteration, not the run. After each child, record verified work and design decisions, refresh the tree and select again on the same working branch. Skip unchanged review or integration waits. Check the parent's own obligations after the children.
+
+When all required branch work is verified, hand off the branch by default. Only publish a consolidated PR (including a draft) if the user explicitly requested it and delivery rules permit it. Leave review and merge to the user. Neither PR permission nor a completion request authorizes merge or auto-merge. If only human review or integration remains, report `AWAITING_APPROVAL` with the branch, outstanding issues and resume condition, not `COMPLETE` for unresolved issues.
 
 ## Checkpoint and stop
 

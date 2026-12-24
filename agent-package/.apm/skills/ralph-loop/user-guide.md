@@ -13,7 +13,7 @@ Use one prompt at a time. Replace `example/game#120` with your parent issue. A b
 | Deliver one selected issue | `/address-issue /next-issue example/game#120` |
 | Work through the parent | `/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m` |
 
-**Delivery is enabled by default.** An unrestricted issue execution can commit, push, publish evidence, comment and close eligible issues. A PR requires `--pr`. Preview with selection alone if you do not want changes.
+**Delivery is enabled by default.** An unrestricted issue execution can commit, push to the working branch, publish evidence, comment and close eligible integrated issues. No PR (even a draft) without your explicit request. Merge and auto-merge each require separate explicit permission. "Do whatever is required to close the issue" authorizes none of these actions. Preview with selection alone if you do not want changes.
 
 These are chat instructions, not shell commands or a guaranteed slash-command parser. Install the skills you intend to use and check that the host discovers them in a new chat. If only the first slash command is recognized, name the other workflows explicitly:
 
@@ -86,7 +86,9 @@ Apply the same directives to every iteration. Resolve conflicting options before
 /ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m
 ```
 
-Use a dedicated worktree on the intended branch. The loop checks current owners, worktree state, dependencies and evidence before each selection. Each unit addresses one issue. It can skip a blocked candidate when an independent one is safe. After children are resolved, it checks the parent's own requirements, evidence, integration and reporting. It never treats a pending PR as a merge.
+Use a dedicated worktree on the intended branch. The loop checks ownership, dependencies and evidence before each selection. It resolves in-scope design questions and reports the choices and rationale. Each unit addresses one issue. The loop continues past children awaiting integration when other work can proceed, then checks the parent's own requirements.
+
+By default you receive the verified branch for review, not a PR. Add `--pr` to request one consolidated PR after the required branch work passes verification. Neither mode merges. Issues awaiting integration stay open; resume after integration to verify and reconcile them.
 
 Review the consolidated report for each issue's result, verification artifacts, delivery links, unresolved work and resume condition. See the [worked parent example](./examples/issue-delivery.md).
 

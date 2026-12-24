@@ -9,7 +9,7 @@ Use the runner's inventory checkpoint and stop after 10 total units across sessi
 
 ## First invocation
 
-**LIMIT_REACHED - 1 of 1 unit.** The selected issue `example/game#124` required stacking without overflow. Tests for capacity and overflow passed on the integration revision. The published acceptance report covers both criteria. Closure was confirmed. Another independent child is ready.
+**LIMIT_REACHED - 1 of 1 unit.** The selected issue `example/game#124` required stacking without overflow. Tests for capacity and overflow passed on the pushed `inventory` revision. The report records the decision to reuse the existing capacity check so both entry points enforce the same limit. The issue stays open pending integration. Another child is ready; only the iteration limit prevents continuing now.
 
 Example durable record after the run (abbreviated evidence):
 
@@ -29,8 +29,8 @@ Example durable record after the run (abbreviated evidence):
   "phase": "verified",
   "revision": "a1b2c3d",
   "evidence": ["inventory-report-124"],
-  "confirmedEffects": ["example/game#124 closed"],
-  "remaining": ["example/game#126", "example/game#128"],
+  "confirmedEffects": ["inventory pushed at a1b2c3d", "example/game#124 report posted"],
+  "remaining": ["example/game#124 integration", "example/game#126", "example/game#128"],
   "status": "LIMIT_REACHED",
   "nextAction": "Refresh the inventory tree"
 }
@@ -46,10 +46,10 @@ Final runner result:
 
 Repeat the same request with `--resume`. Recheck the branch, report and issue states. If a previous session stopped after posting a comment but before saving its URL, inspect the issue for that report before attempting publication. Do not post twice.
 
-Suppose transfer now awaits integration and equipment needs a design decision. No independent work remains. Return the blockers without editing the parent or spending another iteration.
+Transfer needs the verified stacking code, not a merged revision. Select transfer on `inventory` despite the open stacking issue. Continue with equipment in the next bounded invocation. Once all required branch work and parent checks pass, hand off the branch. Even "finish everything" does not authorize a PR or merge.
 
 ```json
-{"status":"BLOCKED","iterations":0,"progress":false,"remaining":true,"nextAction":"Confirm transfer integration and clarify slot ownership","checkpoint":"inventory"}
+{"status":"AWAITING_APPROVAL","iterations":1,"progress":true,"remaining":true,"nextAction":"User reviews and integrates inventory; resume to verify integration","checkpoint":"inventory"}
 ```
 
-After both children resolve, evaluate parent-only acceptance and reporting. Select the parent for reconciliation if needed. Return `COMPLETE` only after verifying all required outcomes, not merely counting closed children.
+After integration, verify the target revision and reconcile children before the parent. Return `COMPLETE` only after verifying all required outcomes, not merely counting closed children.
