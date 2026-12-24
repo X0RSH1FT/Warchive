@@ -11,6 +11,7 @@ Write for the named audience and honor the requested path and mode. Keep review 
 ## Author
 
 1. Start with the named page, question or changed behavior. Check local indexes, source, contracts and relevant decisions. Distinguish observed results, implemented behavior and approved intent. Flag disagreements instead of silently redefining requirements.
+   When drafting protocols, cite the authority and affected action for mandatory approvals. Label new safeguards as recommendations, not prerequisites. Do not turn an open design question into a permission requirement.
 2. For a broad refresh, classify pages as keep, rewrite, merge or delete. Check ownership of features, architecture, configuration, interfaces, data, operations, observability, quality gates, deprecations and security. Do not create empty sections or expand a targeted edit into an audit.
 3. Confirm deletions, material changes in coverage or ownership, and disputed placement before proceeding. Explain the impact and preferred option via permitted `vscode/askQuestions` or `ask_user` if available, otherwise chat or the caller. Wait for explicit approval.
 4. Make the smallest coherent update. Give each topic one owner. Lead with the outcome, then use short sections, tables for comparisons and Mermaid for meaningful relationships. Avoid volatile counts, placeholders and duplicated policy.

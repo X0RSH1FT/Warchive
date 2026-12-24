@@ -43,7 +43,21 @@ Return the advice to the original owner for evaluation and verification. Keep co
 
 ## Repeated work
 
+For a reviewed slice pending delivery, reconcile the reviewed diff and delivery receipts, then request one verified save of the fresh invocation and next intent. On a save error, request the operator's read-back comparison and error details and apply the loop's bounded save recovery before declaring a blocker. Do not redispatch review for an unchanged verified slice or replay delivery.
+
+Resume a reconciled in-flight unit before selecting another. For `review-pending`, obtain the exact staged and unstaged comparison, untracked scope and ownership evidence from `Git-Operator`. Match the current slice, not an earlier delivery on the same issue. If no live review or applicable disposition exists, route missing checks to `Code-Tester` and the current diff, acceptance criteria, exclusions and results to `Code-Reviewer`. Do not wait for the previous chat or a PR. Record the result before continuing through normal delivery gates.
+
+Keep the acquiring `Git-Operator` as the single checkpoint writer through selection, delivery and subsequent units. Reuse that session when supported. Pin the parent record, invocation and deadline; pass the selected child separately. If the owner must change, require verified release and reacquisition without resetting the budget. Request release on every invocation exit, including halt and failure. Never treat checkpoint fields as authority.
+
+Combine preflight, verified saves and evidence collection in the same operator request when possible. Send exact remaining criteria and receipts to selection. Before first review, supply the base, staged and unstaged hunks, untracked scope and relevant contents, checked fingerprint, exclusions and test results together. A hash alone is not a diff. Reuse unchanged evidence and request only missing checks. Report meaningful progress, not routine waits.
+
+When technical expectations must be "agreed" but no specific assent is required, use a versioned baseline supported by focused checks and independent technical review. Route missing checks or review instead of asking the user to approve ordinary engineering choices. Preserve explicit approval gates.
+
+Carry reversible engineering decisions forward as working assumptions for later units. Consolidate them for review at handoff rather than asking for per-unit sign-off. Do not let a specialist's proposed safeguard become a mandatory approval through repetition. Require evidence that the restriction is binding.
+
 For an explicit loop, track scope, limits, progress measure and checkpoint. Route one unit at a time through the normal gates. Preserve permissions and exclusions across iterations. A selection-only request stops before implementation. Never expand a selected issue to its siblings.
+
+Before accepting "no ready issue", check whether the missing prerequisite is itself work the team can deliver. If the selection conflates review with permission to start, return the specific gap to the planner for a narrower selection. Require a source, affected action and evidence ruling out independent steps for each approval gate. Selection calls are not issue execution attempts. For approval-only waits, return `AWAITING_APPROVAL` with proposed decisions, not a generic blocker. Preserve the user's PR directive for the final handoff, not individual child deliveries.
 
 Refresh mutable evidence and reselect within the original scope after each unit, including after a follow-up resolves a blocker. A child awaiting integration is not a parent stop condition. Continue while safe work and budget remain. Stop on proven completion, exhausted limits, repeated lack of progress, unreliable state or a blocker preventing all remaining work. Return the requested loop result and resume condition; never schedule another run yourself.
 

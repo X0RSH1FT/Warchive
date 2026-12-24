@@ -12,6 +12,7 @@ Use one prompt at a time. Replace `example/game#120` with your parent issue. A b
 | Implement one selected issue, local only | `/address-issue /next-issue example/game#120 --no-commit --no-comment --no-artifacts` |
 | Deliver one selected issue | `/address-issue /next-issue example/game#120` |
 | Work through the parent | `/ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m` |
+| Work through the parent and open one PR for my review | `/ralph-loop /address-issue /next-issue example/game#120 --pr` |
 
 **Delivery is enabled by default.** An unrestricted issue execution can commit, push to the working branch, publish evidence, comment and close eligible integrated issues. No PR (even a draft) without your explicit request. Merge and auto-merge each require separate explicit permission. "Do whatever is required to close the issue" authorizes none of these actions. Preview with selection alone if you do not want changes.
 
@@ -89,6 +90,8 @@ Apply the same directives to every iteration. Resolve conflicting options before
 Use a dedicated worktree on the intended branch. The loop checks ownership, dependencies and evidence before each selection. It resolves in-scope design questions and reports the choices and rationale. Each unit addresses one issue. The loop continues past children awaiting integration when other work can proceed, then checks the parent's own requirements.
 
 By default you receive the verified branch for review, not a PR. Add `--pr` to request one consolidated PR after the required branch work passes verification. Neither mode merges. Issues awaiting integration stay open; resume after integration to verify and reconcile them.
+
+With `--pr`, expect a table of parent and child acceptance criteria, expected and observed outcomes, evidence and remaining gaps. The agent makes reversible engineering decisions, uses them across issues and reports material choices for review at sprint end. You do not need to anticipate each design choice or authorize ordinary fictional offline test fixtures. A draft recommendation alone does not impose a new approval step. Binding restrictions still apply; the agent cannot mark an unperformed check as passed.
 
 Review the consolidated report for each issue's result, verification artifacts, delivery links, unresolved work and resume condition. See the [worked parent example](./examples/issue-delivery.md).
 
@@ -173,15 +176,27 @@ If the host cannot honor the requested model or role, expect a report rather tha
 | `--max-duration 30m` | 60m | Cap elapsed time; use `s`, `m` or `h` |
 | `--max-retries 1` | 2 | Limit additional attempts per failed action |
 | `--max-no-progress 2` | 2 | Stop after consecutive units without verified progress |
-| `--resume` | Off | Reconcile a named durable checkpoint with live state |
+| `--resume` | Off | Require an existing checkpoint; do not bootstrap |
 
 Use positive whole numbers, except retries may be zero. A known blocker stops work immediately when no independent action remains. Limits are ceilings, not targets.
+
+## Continue a parent sprint in a fresh chat
+
+To focus on one child, repeat the parent prompt and add "Continue only the selected child until its actionable criteria are verified." This preserves one parent checkpoint and does not authorize sibling work. Related tests and evidence can form one unit. A partial delivery does not end the run unless you requested one unit or a stop condition applies.
+
+Repeat the same parent delivery prompt in the same worktree and branch. No `--resume` is needed. Repeat `--pr` only if you want PR publication. The loop checks live issues and branch evidence even if the earlier chat left no checkpoint. It reports what it reconstructed and which work remains.
+
+The default private record is `ralph-loop/<parent-number>.json` under the directory returned by `git rev-parse --absolute-git-dir`. It stays local to that worktree, not in commits or PRs. Each unit updates decisions, checks, delivery and remaining work. A missing record cannot recover unrecorded conversations or historical counters. Conflicting state stops recovery rather than being overwritten.
+
+If a chat ended during technical review, leave the worktree intact. The next run checks ownership and the complete diff against the interrupted unit. It resumes missing checks or independent review, not a new implementation. An unexplained edit or competing writer still stops mutation.
+
+If a checkpoint write interrupts delivery, repeat the same prompt once the previous run has exited. The loop checks the reviewed patch and existing receipts, then verifies a fresh save before continuing. It retries recoverable saves, not commits, pushes or comments. If storage still fails, use the reported operation, error code and read-back result to diagnose it. Do not delete the checkpoint.
 
 ## Schedule fresh sessions
 
 The skill does not install a scheduler. Use a runner that can open the correct worktree, pass the prompt, enforce a timeout, persist state and read the final result. Verify these capabilities before unattended use.
 
-1. Choose one repository, dedicated worktree, branch, integration target and objective. Confirm a clean start, permitted actions, GitHub access and required validation tools. Do not share the checkout with another writer.
+1. Choose one repository, dedicated worktree, branch, integration target and objective. Confirm a clean initial start or reconcile interrupted work, permitted actions, GitHub access and required validation tools. Do not share the checkout with another writer.
 2. Configure the runner to exclude overlapping jobs for the same worktree and objective, including across retries. Set a hard timeout and a finite overall cap such as 10 units and 12 launches. Keep the checkpoint in private runner storage outside tracked files.
 3. Run the first invocation manually. Supply the resolved worktree and checkpoint location through the runner. Do not use `--resume` on a missing record.
 

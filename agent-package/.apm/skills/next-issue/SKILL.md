@@ -24,11 +24,13 @@ Use equivalent supported reads if necessary. Account for pagination, query caps,
 
 ## Choose one unit
 
+Before ranking new work, validate any interrupted unit against live scope, ownership and the full worktree comparison. Return `SELECTED` for verification or reconciliation of matching local work, including a pending internal review with no PR. Distinguish earlier completed slices of the same issue. Report conflicting hunks or active owners precisely. Leave execution and checkpoint writes to the caller.
+
 1. Use metadata and dependency edges to shortlist candidates before reading detailed discussions and code. Track readiness separately from execution state:
 
    | Readiness | Meaning |
    | --- | --- |
-   | Ready | The action and its acceptance conditions are clear and feasible. |
+   | Ready | At least one in-scope step has a verifiable outcome and can proceed now. |
    | Needs refinement | A missing or contradictory requirement prevents a reliable decision. |
    | Blocked | A known dependency, owner, approval or environment prerequisite prevents action. |
    | Indeterminate | Evidence is insufficient to assess readiness. |
@@ -36,7 +38,15 @@ Use equivalent supported reads if necessary. Account for pagination, query caps,
 2. Distinguish not started, in progress, implemented locally, awaiting integration, awaiting review and resolved. Do not duplicate implemented work. Check whether a PR actually covers the criteria. Respect active assignments, reservations and prior attempts. Identify cycles and unresolved external prerequisites. A blocked candidate does not block independent work.
 3. Enforce dependencies first. A verified prerequisite present on the same working branch can satisfy a technical dependency even while its issue is open. Honor explicit integration, closure, approval and policy gates. Among eligible candidates prefer explicit user priority, then established repository priority or milestone order, most required dependents unblocked, foundational work, lower uncertainty and context cost, oldest creation time, then canonical repository and issue number. Explain the deciding factor; do not invent business priorities.
 4. Confirm the leading candidate against current issue state, decisions, relevant code, tests, worktree, ownership, verification capabilities and available evidence. Check mandatory requirements against observable criteria in both directions. Missing IDs alone do not disqualify work. If ineligible, record why and try the next candidate.
-5. Select the smallest independently actionable obligation. An implementation choice within clear criteria is not missing scope. Skip unchanged integration waits and keep looking for actionable children. Once required descendant work is verified on the branch, assess the parent's own outstanding criteria, integration and reporting. Select remaining implementation or a verification/delivery-only reconciliation when authorized and feasible. Never bypass blocked children, reopen closed issues or infer success from closed children alone.
+5. Select one issue and aim to finish its actionable criteria together. Group related changes, tests, traceability and evidence sharing the same verification boundary. Split only for a concrete dependency, risk, user limit or budget; name what remains. Skip unchanged integration waits. Once required descendant work is verified on the branch, assess the parent's own outstanding criteria, integration and reporting. Never bypass blocked children, reopen closed issues or infer success from closed children alone.
+
+## Before declaring the queue blocked
+
+- Reassess inherited waits against live evidence. For "agreed" technical expectations without a required approver or sign-off process, use the versioned contract, matching checks and independent technical review as a working baseline. Select missing verification if necessary, otherwise select dependent work within the reviewed boundaries. Never infer human consent.
+- Separate inputs required to start from outputs the issue asks the implementer to produce. Select an in-scope contract, design or check as an implementation step when it can be verified independently. State the proposed choice, source requirements, check and remaining obligations. Do not rewrite the issue or require its final acceptance up front.
+- Trace each approval gate to a user directive, applicable policy, adopted contract or explicit requirement. Identify the action it covers. An unresolved decision or proposed restriction in a draft is not by itself a prerequisite. Check for independently binding rules even when the draft is provisional.
+- Test the proposed step against its own observable outcome, not whether it clears the final gate. "Documentation cannot satisfy approval" is not a reason to reject a required contract. Compare the existing artifact with the required fields and constraints. Select a verifiable gap, not duplicate paperwork.
+- Example: if only a proposal calls for approving fictional test fixtures, select the scenario contract and offline fixture checks as ordinary engineering work. If a binding rule restricts fixture creation, select the missing field definitions and check their coverage without generating records. Neither path authorizes a live pilot.
 
 ## Return and stop
 
@@ -44,7 +54,7 @@ Return a concise Markdown handoff. Include scope, inspected revision, discovery 
 
 - `SELECTED`: canonical target, title, parent, action (implement, verify or reconcile), readiness, execution state, rationale, dependencies, exclusions and source anchors. Include a brief description, owning requirement and acceptance IDs, conditions, expected evidence and approvals. Preserve user limits. Recheck before mutation.
 - `COMPLETE`: exhaustive evidence shows no remaining required work **within scope**. For a parent include evidence for its own obligations. A filtered queue result says nothing about excluded issues.
-- `BLOCKED`: work remains but none is actionable. Name blockers, required decisions and resume conditions. Distinguish approval-only waits from other blockers.
+- `BLOCKED`: work remains but none is actionable. For each distinct gate cite the source, restricted action, and why the nearest independent step is already done, out of scope or itself prohibited. Supply the narrowest decision needed to resume and a proposed choice for review. Distinguish approval-only waits from other blockers. If missing evidence prevents that distinction, return `INDETERMINATE`.
 - `INDETERMINATE`: state the missing evidence and next safe read.
 
 Return to the caller; do not start execution on your own. See [selection](./examples/selection.md) and [blocked or terminal results](./examples/blocked-selection.md). Examples are fictional.

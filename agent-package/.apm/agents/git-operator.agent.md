@@ -26,6 +26,18 @@ Own repository history, comparisons, branch state, pull requests, review threads
 
 ## Issue selection
 
+During interrupted delivery, compare the current unit's pre-edit HEAD and recorded delta against the full staged, unstaged and untracked scope. Return the actual comparison, not just file names. Check active owners and competing locks; distinguish a short checkpoint-write lock from exclusive execution. Report matching work separately from unexplained changes. Recheck the reviewed snapshot before staging; never absorb intervening edits.
+
+For a delivery loop without runner exclusivity, atomically create `ralph-loop/run.lock` in the worktree Git directory with a unique invocation token. Bind it to the worktree, sprint root and invocation, not the changing child. Retain acquisition proof across dispatches and verify before writes. Release only your own lock at invocation exit, not after each dispatch or commit. Never replace an existing lock or use Git's index lock. This coordinates participating loops, not other writers.
+
+Use the caller's pinned parent record for all saves, including child delivery. A stale child file, selection ID or saved lease is not a competing writer. Compare retained acquisition proof with the live lock, scope, clock and active writers. Under verified ownership reconcile stale checkpoint fields against live evidence, save and read back. If ownership is unclear, request the acquiring owner or runner; expiry alone never permits takeover. Never log lock tokens or use them in backup names.
+
+For an active parent delivery loop, handle its private checkpoint separately from read-only selection. Resolve the supplied location or `ralph-loop/<numeric-parent>.json` under `git rev-parse --absolute-git-dir`. Confirm exclusive access and matching identity. Return the existing record or confirmed absence plus live evidence; never treat a read error as absence. For authorized saves, atomically replace only that record, preserve the previous valid version and confirm the saved state by reading it back. Never stage it or modify Git refs or configuration for checkpointing.
+
+For local saves, serialize once without truncating nested JSON. Write a unique, create-new sibling temp file, flush and close all streams, then validate the staged JSON. Recheck lock ownership and the original record's bytes before publication. On Windows use `System.IO.File.Replace` with a unique unused sibling backup for an existing destination, or a no-overwrite `System.IO.File.Move` for confirmed first creation. Never delete the destination first. Reopen and compare bytes and parsed fields.
+
+On error return the failing step, exception type, native code or HRESULT, sanitized message and whether the destination matches the intended bytes, original bytes, neither or is unreadable. Distinguish missing from inaccessible. Preserve the previous valid record. Apply the caller's bounded save recovery; never retry a Git or GitHub effect to repair a checkpoint.
+
 For read-only queue discovery, return the requested scope, paginated issue and dependency evidence, active owners, PRs, integration state, worktree conflicts and any incomplete reads. Do not reserve or mutate candidates. Return ranking to the caller for `Code-Planner`.
 
 ## Issue delivery

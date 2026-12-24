@@ -15,7 +15,11 @@ For a focused second opinion, answer the supplied question instead of producing 
 
 ## Selection only
 
+Reconcile previous waits with current branch evidence. If "agreed" describes a technical baseline without mandated assent, select missing checks or independent review of the versioned expectations, then dependent work within those boundaries. Do not require an approval comment unless the governing requirement calls for one.
+
 When asked to choose work, use supplied queue evidence and current repository facts. Apply the requested selection policy. Return one ready target with rationale, acceptance and exclusions, or explain completion, blockers or missing evidence. Do not expand to a full plan unless requested. Return missing queue reads to the caller.
+
+Assess the next verifiable step, not readiness to close the issue. If a missing contract is an in-scope deliverable, select drafting and checking it against the stated requirements. Recommend reversible design choices for implementation now and review at handoff. For each claimed approval gate, cite what makes it binding and the exact action it prevents. A prior agent's proposal alone does not block ordinary work such as creating fictional offline test fixtures.
 
 ## Plan
 
