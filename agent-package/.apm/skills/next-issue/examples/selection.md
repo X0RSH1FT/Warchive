@@ -15,4 +15,4 @@ Implement stacking for matching item instances. Do not change equipment or trans
 
 **Why this issue:** Required item definitions and slots are resolved. At equal priority, stacking unblocks two descendants; the independent icon change unblocks none. Equipment still needs a design decision.
 
-**Next:** Recheck ownership and the target revision before implementing only `example/game#124`. No issue was assigned or modified.
+**Next:** Only if delivery is requested, use this evidence for `example/game#124` unless ownership or the revision changes. No issue was assigned or modified.

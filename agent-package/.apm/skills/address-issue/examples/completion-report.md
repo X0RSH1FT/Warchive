@@ -45,7 +45,7 @@ Append these details to the same findings after confirming delivery:
 
 - Completed: `acme/tools#42` closed after integration and required CI checks passed.
 - Commit: `d4e5f6a` - Add synchronization preview and skip reasons.
-- Push: `origin/main` confirmed at `d4e5f6a`. No pull request requested.
+- Push: `origin/preview-sync` confirmed at `d4e5f6a`. No PR requested. Verified later integration by the maintainer before closure.
 - References: `<remote commit URL>`, `<CI run URL>`, `<issue comment URL>`.
 
 ## Alternative: Partial completion

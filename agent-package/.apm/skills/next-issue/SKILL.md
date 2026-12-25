@@ -24,7 +24,7 @@ Use equivalent supported reads if necessary. Account for pagination, query caps,
 
 ## Choose one unit
 
-Before ranking new work, validate any interrupted unit against live scope, ownership and the full worktree comparison. Return `SELECTED` for verification or reconciliation of matching local work, including a pending internal review with no PR. Distinguish earlier completed slices of the same issue. Report conflicting hunks or active owners precisely. Leave execution and checkpoint writes to the caller.
+Use one live inspection shared with the caller. Rank directly; no planner or repeat discovery unless evidence changes. Leave loop files untouched. Old markers neither block selection nor prove ownership. Prefer unfinished scoped work when ownership, base and staged, unstaged and untracked changes match. Select the first missing fix, check, review or delivery step, even without a PR. Flag ambiguous hunks or competing owners; never assume their work is yours.
 
 1. Use metadata and dependency edges to shortlist candidates before reading detailed discussions and code. Track readiness separately from execution state:
 
@@ -52,7 +52,7 @@ Before ranking new work, validate any interrupted unit against live scope, owner
 
 Return a concise Markdown handoff. Include scope, inspected revision, discovery limits, remaining counts or exceptions, and exactly one result:
 
-- `SELECTED`: canonical target, title, parent, action (implement, verify or reconcile), readiness, execution state, rationale, dependencies, exclusions and source anchors. Include a brief description, owning requirement and acceptance IDs, conditions, expected evidence and approvals. Preserve user limits. Recheck before mutation.
+- `SELECTED`: target and parent, next action and why, relevant dependencies, exclusions, owning requirement and criterion IDs, expected evidence, approvals and source anchors. Preserve user limits.
 - `COMPLETE`: exhaustive evidence shows no remaining required work **within scope**. For a parent include evidence for its own obligations. A filtered queue result says nothing about excluded issues.
 - `BLOCKED`: work remains but none is actionable. For each distinct gate cite the source, restricted action, and why the nearest independent step is already done, out of scope or itself prohibited. Supply the narrowest decision needed to resume and a proposed choice for review. Distinguish approval-only waits from other blockers. If missing evidence prevents that distinction, return `INDETERMINATE`.
 - `INDETERMINATE`: state the missing evidence and next safe read.

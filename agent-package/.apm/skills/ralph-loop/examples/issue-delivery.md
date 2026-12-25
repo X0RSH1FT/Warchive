@@ -1,4 +1,14 @@
-# Issue delivery: one unit per session
+# Issue delivery: interactive parent
+
+`/ralph-loop /address-issue /next-issue example/game#120`
+
+An old `run.lock` remains after a closed handoff. Leave it alone. Live inspection shows no competing writer. The user identifies the unfinished stacking fix as theirs to continue; its base and exact diff match. If an assertion has also changed without explanation, preserve it and resolve ownership before touching that work.
+
+The overflow test fails with CI's pinned `uv`. Fix the implementation, not the assertion. Rerun the affected and mandatory checks and review the actual patch, including required independent review. If the pinned environment is unavailable, report the gap instead of claiming a pass.
+
+**Partial #124, REQ-01/AC-01:** With capacity 10, adding 3 to 9 produced the expected 10 and 2 in the overflow test. Checks passed; committed and pushed `a1b2c3d` to `inventory`. Report once, leave open pending integration and continue with transfer. No PR or checkpoint.
+
+## Scheduled alternative: one unit per session
 
 Fictional request in an exclusively owned worktree:
 
@@ -7,21 +17,9 @@ Fictional request in an exclusively owned worktree:
 Use the runner's inventory checkpoint and stop after 10 total units across sessions.
 ```
 
-## Fresh chat after an older run without a checkpoint
+### Durable save interrupted after review
 
-Repeat `/ralph-loop /address-issue /next-issue example/game#120` on `inventory` without `--resume`. The previous report calls stacking open pending integration. Verify its commit is present, inspect the capacity contract and confirm the checks and independent review still apply. Transfer requires an "agreed" capacity rule but names no approval process. Record the verified rule as the working baseline, save the initial checkpoint and select transfer. Do not repeat the stacking commit or comment.
-
-If the parent instead requires explicit owner sign-off, keep transfer pending and select independent work. If the existing checkpoint belongs to another branch, stop without replacing it.
-
-## Interrupted technical review
-
-The first slice of `example/game#124` was pushed. The second started at that commit with a clean tree. The checkpoint records one unstaged test annotation, focused results and `review-pending`, but no fingerprint. After confirming exclusive access, compare the full diff with the recorded test, annotation and base. If they match, select verification of slice two and obtain independent review. The earlier push does not cover this edit. A missing PR is irrelevant.
-
-If the diff also changes an assertion not covered by the record, preserve the edit and identify that hunk. Do not stage it, replace the checkpoint or infer ownership from the file name.
-
-## Save interrupted after review
-
-The review passed for the second slice only. The checkpoint still shows no commit. Verify the patch and actual delivery state, then save the new invocation and outstanding intent. If replacement reports an error:
+Verify the reviewed patch and actual delivery state, then save the outstanding intent. If replacement reports an error:
 
 - The intended record is already on disk and validates: continue without a second write.
 - The original is intact and the backup name collided: retry only the save with fresh names within budget.
@@ -90,7 +88,7 @@ After integration, verify the target revision and reconcile children before the 
 
 The issue requires a field contract and examples. A draft suggests approving synthetic inventory records. If no binding rule requires this, select the contract and fictional offline examples, verify both and report the design choices at sprint end. Do not stop to seek approval of the draft.
 
-If two read-only passes instead establish that adopted policy requires permission to create those records:
+If adopted policy instead requires permission to create those records:
 
 - **Contract missing:** Select the contract. Check its fields and constraints against the requirements without generating records. This advances the issue even though it cannot approve data use.
 - **Contract already verified and no other work available:** Return `AWAITING_APPROVAL`, zero iterations and zero no-progress units. Ask the authorized owner: "May we create and use fictional inventory records for offline checks only, excluding real data and external calls?" Cite the permission rule and verified contract. Do not generate records while waiting.

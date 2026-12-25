@@ -1,6 +1,6 @@
 # User guide: select work, deliver issues and run bounded loops
 
-Start with a read-only preview. Once the selection looks right, run one issue or repeat until the parent is resolved. The loop also works with non-issue tasks.
+Run `/ralph-loop /address-issue /next-issue example/game#120` to find work, verify it and commit/report each unit. A read-only preview is optional.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ These are chat instructions, not shell commands or a guaranteed slash-command pa
 
 ```text
 /ralph-loop Use next-issue to choose one ready issue under example/game#120,
-then use address-issue only on that selection. Refresh after each verified unit.
+then use address-issue on each selection. Reuse unchanged evidence.
 Stop when the parent is resolved or no independent work can proceed.
 Limit this run to 5 units or 45 minutes. Do not open a PR.
 ```
@@ -87,7 +87,7 @@ Apply the same directives to every iteration. Resolve conflicting options before
 /ralph-loop /address-issue /next-issue example/game#120 --max-iterations 5 --max-duration 45m
 ```
 
-Use a dedicated worktree on the intended branch. The loop checks ownership, dependencies and evidence before each selection. It resolves in-scope design questions and reports the choices and rationale. Each unit addresses one issue. The loop continues past children awaiting integration when other work can proceed, then checks the parent's own requirements.
+Start on the intended working branch. One owner uses the live worktree and issue/PR evidence, finishes known owned work first, checks project and CI pins and fixes attributable failures before moving on. After exact-change review and required gates, expect prompt delivery per flags. The loop skips integration waits, continues ready children and checks the parent's own requirements within budget.
 
 By default you receive the verified branch for review, not a PR. Add `--pr` to request one consolidated PR after the required branch work passes verification. Neither mode merges. Issues awaiting integration stay open; resume after integration to verify and reconcile them.
 
@@ -182,15 +182,17 @@ Use positive whole numbers, except retries may be zero. A known blocker stops wo
 
 ## Continue a parent sprint in a fresh chat
 
-To focus on one child, repeat the parent prompt and add "Continue only the selected child until its actionable criteria are verified." This preserves one parent checkpoint and does not authorize sibling work. Related tests and evidence can form one unit. A partial delivery does not end the run unless you requested one unit or a stop condition applies.
+Repeat the prompt with current scope and restrictions. Specify one child if needed. Ordinary chats use live evidence, not automatic replay or checkpoint files. Leave old records and `run.lock` alone: neither runner confirmation nor cleanup is needed. Avoid simultaneous writers.
 
-Repeat the same parent delivery prompt in the same worktree and branch. No `--resume` is needed. Repeat `--pr` only if you want PR publication. The loop checks live issues and branch evidence even if the earlier chat left no checkpoint. It reports what it reconstructed and which work remains.
+## Optional durable state
+
+Add "Use a private durable checkpoint" to opt in. Use `--resume` to require that record on a later run. Repeat the scope, restrictions and any requested publication; stored flags are not authorization.
 
 The default private record is `ralph-loop/<parent-number>.json` under the directory returned by `git rev-parse --absolute-git-dir`. It stays local to that worktree, not in commits or PRs. Each unit updates decisions, checks, delivery and remaining work. A missing record cannot recover unrecorded conversations or historical counters. Conflicting state stops recovery rather than being overwritten.
 
 If a chat ended during technical review, leave the worktree intact. The next run checks ownership and the complete diff against the interrupted unit. It resumes missing checks or independent review, not a new implementation. An unexplained edit or competing writer still stops mutation.
 
-If a checkpoint write interrupts delivery, repeat the same prompt once the previous run has exited. The loop checks the reviewed patch and existing receipts, then verifies a fresh save before continuing. It retries recoverable saves, not commits, pushes or comments. If storage still fails, use the reported operation, error code and read-back result to diagnose it. Do not delete the checkpoint.
+If a save fails, reconcile the record and actual delivery before continuing. Retry only recoverable saves, not commits, pushes or comments. Do not delete the checkpoint.
 
 ## Schedule fresh sessions
 
