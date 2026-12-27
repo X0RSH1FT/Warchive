@@ -124,7 +124,7 @@ A Mermaid diagram shows intent unless tied to an observed trace. A screenshot sh
 
 - **Ready:** Scope and outcomes are clear enough to implement and evaluate.
 - **Needs refinement:** Missing or conflicting requirements prevent reliable implementation or review.
-- **Blocked:** A known dependency or prerequisite prevents progress.
+- **Blocked:** A known prerequisite prevents every applicable path. If an explicit alternative remains actionable, name it and identify only the restricted action as blocked.
 - **Indeterminate:** Available sources do not support a reliable assessment.
 
 Assess sub-issues separately when readiness differs. Missing IDs, formatting, named artifacts or routine design choices alone do not block implementation. Do not require evidence before the work that produces it.

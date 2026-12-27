@@ -46,7 +46,7 @@ Use one live inspection shared with the caller. Rank directly; no planner or rep
 - Separate inputs required to start from outputs the issue asks the implementer to produce. Select an in-scope contract, design or check as an implementation step when it can be verified independently. State the proposed choice, source requirements, check and remaining obligations. Do not rewrite the issue or require its final acceptance up front.
 - Trace each approval gate to a user directive, applicable policy, adopted contract or explicit requirement. Identify the action it covers. An unresolved decision or proposed restriction in a draft is not by itself a prerequisite. Check for independently binding rules even when the draft is provisional.
 - Test the proposed step against its own observable outcome, not whether it clears the final gate. "Documentation cannot satisfy approval" is not a reason to reject a required contract. Compare the existing artifact with the required fields and constraints. Select a verifiable gap, not duplicate paperwork.
-- Example: if only a proposal calls for approving fictional test fixtures, select the scenario contract and offline fixture checks as ordinary engineering work. If a binding rule restricts fixture creation, select the missing field definitions and check their coverage without generating records. Neither path authorizes a live pilot.
+- Check explicit alternatives before stopping. If the issue accepts an authorized pilot or a verified no-call record and permission is absent, select the record. If already verified, skip it and assess remaining obligations. Do not infer that a parent alternative waives separate child requirements.
 
 ## Return and stop
 

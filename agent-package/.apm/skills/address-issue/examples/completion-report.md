@@ -1,10 +1,12 @@
 # Example reports: Preview synchronization changes
 
-> Fictional examples, not execution evidence. The partial report is an alternative outcome. Use actual revision, artifact and delivery references in live reports.
+> Fictional examples, not execution evidence. Use actual revision, artifact and delivery references in live reports.
 
 ## Issue comment
 
 ### Summary
+
+**Implementation complete.** Verification: all three criteria passed. Delivery: pushed for maintainer review; issue open pending integration.
 
 Users can now preview synchronization without changing target files. The preview lists planned operations (`REQ-01`), preserves the target (`REQ-02`) and explains skipped files (`REQ-03`).
 
@@ -48,7 +50,9 @@ Append these details to the same findings after confirming delivery:
 - Push: `origin/preview-sync` confirmed at `d4e5f6a`. No PR requested. Verified later integration by the maintainer before closure.
 - References: `<remote commit URL>`, `<CI run URL>`, `<issue comment URL>`.
 
-## Alternative: Partial completion
+## Alternative: Missing verification
+
+**Implementation complete.** Verification: `AC-02` not verified. Delivery: local, uncommitted; issue open.
 
 Keep the summary limited to demonstrated behavior. Report `AC-01` and `AC-03` as passed from the transcript. Replace the `AC-02` row and omit the unavailable comparison:
 
@@ -57,3 +61,7 @@ Keep the summary limited to demonstrated behavior. Report `AC-01` and `AC-03` as
 | `REQ-02` | `AC-02` | Runtime | Expected identical paths and bytes. The test did not capture the initial snapshot. | Not verified | Only the final snapshot is available. |
 
 Remaining work: Restore the fixture and rerun with both snapshots. The transcript alone cannot establish that the target stayed unchanged. Changes remain local and uncommitted; `acme/tools#42` remains open.
+
+## Alternative: Missing functionality
+
+**Implementation partial.** `REQ-03` still needs skip explanations. Verification: `AC-03` failed because the output omitted the reason. Delivery: local, uncommitted. Add the explanation and rerun the affected checks.

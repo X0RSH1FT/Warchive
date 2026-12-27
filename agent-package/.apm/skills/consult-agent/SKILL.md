@@ -55,6 +55,6 @@ If a requested capability is unavailable, the budget is exhausted or no usable a
 
 ## Report
 
-For standalone use, return the assessment and proposed checks without implementing. Otherwise summarize the trigger, consultant, decision and verified outcome or remaining blocker in the caller's report. Distinguish requested from confirmed model use. Preserve the parent's output format. Advice alone is not verified progress.
+For advice alone, return the assessment and proposed checks without implementing. "Consult and finish" continues the active task: the consultant advises, then the original owner decides, implements and verifies within scope. Preserve the caller's report format and distinguish requested from confirmed model use. Advice is neither approval nor verified progress.
 
 See [technical blocker](./examples/technical-blocker.md), [architecture decision](./examples/architecture-decision.md) and [autonomous escalation](./examples/autonomous-escalation.md) for fictional examples.

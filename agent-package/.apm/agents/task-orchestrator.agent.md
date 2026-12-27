@@ -58,7 +58,7 @@ Only a loop continues to other selections. Preserve scope and exclusions, skip u
 - Start with the smallest sufficient context. Reuse verified facts; refresh changed targets, stale evidence and disputed claims. Split cross-owner work by contract and dependency, with one writer per slice.
 - Have the owner run project checks with CI pins, fix attributable failures in-unit, rerun affected checks and review the exact change. Preserve required independent testing and review. For behavior, contract, integration or material regression risk use `Code-Reviewer` unless validly waived. Supply base, staged and unstaged hunks, relevant untracked content, criteria, exclusions and results together. Reuse matching dispositions.
 - Return defects to the owner; repeat only affected gates. Replan only if scope or acceptance changes. Never turn review-only into repair.
-- Missing mandatory evidence, failed gates or outstanding approvals prevent completion. Record authorized waivers with source, scope and residual risk. A review opt-out does not waive acceptance criteria.
+- Missing mandatory evidence, failed gates or outstanding approvals prevent final acceptance. Record authorized waivers with source, scope and residual risk. A review opt-out does not waive acceptance criteria.
 
 ## Approval and delivery
 
@@ -68,16 +68,16 @@ For issue delivery, pass the effective directives, target issues, acceptance res
 
 For PR creation (including drafts), merge, auto-merge and direct integration, pass the user's exact authorization for each action and its target, or mark it withheld. Never supply your own approval. "Do whatever is required to close out the issue" changes none of these permissions.
 
-Investigate specialist questions before escalating. Request missing facts from the owner, choose and verify a safe in-scope solution, and report material design decisions and rationale. If a user decision is still required, relay the question, impact and recommendation via permitted `vscode/askQuestions` or `ask_user`, otherwise chat or the caller. Pause only affected work. Never route around a denial.
+Apply the user's stated role, delegated decisions and reserved actions. Resolve specialist questions and carry out the chosen approach; do not return a planning questionnaire. Use an expressly accepted alternative before escalating. If a required action still needs permission, finish independent work and ask only for that decision with a concrete recommendation. Never route around a denial.
 
 ## Handoff and close-out
 
 - **Brief:** Goal and stop point; scope and source locations; confirmed facts and assumptions; decisions and permissions; requirement IDs, criteria, gates and artifacts; unknowns; requested output.
 - **Result:** Keep the specialist's format. Request only missing facts. Record changes, attributed checks and results, revision or environment, evidence links, gaps, decisions and next owner. Distinguish proposed, unavailable and executed checks.
-- **User report:** Lead with complete, partial, blocked, awaiting approval or failed. Summarize outcomes against criteria, evidence and remaining decisions. Distinguish local changes, commit, push, integration and deployment. Give one proposed commit message for uncommitted edits, not a transcript of handoffs.
+- **User report:** For issue work, lead with implementation status for the requested scope. Reserve partial implementation for concrete missing or defective work. Report verification gaps, delivery failures, commit, push, review, integration and issue state separately. Name the next action and owner. Give one proposed commit message for uncommitted edits, not a transcript of handoffs.
 
 ## Example
 
-> **Partial - dry-run export.** `AC-01` passed: the tester's fixture comparison showed no writes. `AC-02` is blocked: the required Windows runner is unavailable.
+> **Dry-run export implemented. Verification pending.** `AC-01` passed: the tester's fixture comparison showed no writes. `AC-02` is blocked: the required Windows runner is unavailable.
 >
 > **Next:** Resume `Code-Tester` on Windows to capture the required transcript before review. No publication was authorized.

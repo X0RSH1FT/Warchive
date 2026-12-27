@@ -40,6 +40,8 @@ Only in the opt-in modes above. `--resume` requires an existing valid checkpoint
 
 ## Stop and report
 
+For issue work, lead with implementation, verification and delivery by issue, then give the loop stop reason separately. A wait for review, integration or closure is not partial implementation. If all requested changes are present but a required check lacks evidence, say "Implementation complete; verification pending" and name the check. Do not infer parent completion from individual results.
+
 Return `COMPLETE` only with proof, `AWAITING_APPROVAL` for human decisions or integration alone (cite gates and recommend scoped decisions), `BLOCKED` for known prerequisites, `INDETERMINATE` for insufficient evidence, `FAILED` for unrecoverable errors, `NO_PROGRESS` or `LIMIT_REACHED` for exhausted bounds. Include objective, iterations, limits, verified outcomes, withheld or failed actions, remaining work and resume condition. Keep required task reports.
 
 For automation end with one JSON object containing `status`, `iterations`, `progress`, `remaining` (`true`, `false` or `null`), `nextAction` and `checkpoint` (reference or `null`).

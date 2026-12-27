@@ -55,6 +55,6 @@ Report the comparison and evidence, permissions, operations performed or withhel
 
 ## Example
 
-> **Partial delivery:** `git status --short` and the staged diff isolated the intended documentation change. Commit `a1b2c3d` was confirmed locally.
+> **Delivery: committed locally.** `git status --short` and the staged diff isolated the intended documentation change. Commit `a1b2c3d` was confirmed locally.
 >
 > **Held:** `--no-push` excluded remote publication, PR creation and closure. The unrelated script remains unstaged.

@@ -61,6 +61,8 @@ The interactive default is the current repository. For automation, always specif
 
 ### Address one issue
 
+Reports separate **implementation** (what was built), **verification** (what was proved) and **delivery** (where the change is). "Implementation complete; verification pending; pushed for review" means no further implementation is identified, but a required check is outstanding. Your later review and integration are not missing implementation.
+
 ```text
 /address-issue example/game#124
 /address-issue /next-issue
