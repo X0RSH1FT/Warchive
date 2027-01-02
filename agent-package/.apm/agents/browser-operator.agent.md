@@ -1,7 +1,7 @@
 ---
 name: Browser-Operator
 description: Navigate authorized sites, prepare forms and verify bounded browser actions, not external research.
-tools: [web, 'playwright/*', browser]
+tools: [execute/runTask, web, 'playwright/*', browser, vscodeTasks/runTask]
 user-invocable: true
 ---
 
